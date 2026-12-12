@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob: https:; font-src 'self' file: data:; connect-src 'self' file:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+
+<meta name="color-scheme" content="light dark" />
+<title>کتاب ڈاؤن لوڈر</title>
+<script>
+(function () {
+  var THEME_BG = {
+    "brown-dark": "#171310", "brown-light": "#f6f0e2",
+    "green-dark": "#161717", "green-light": "#f2f5ef"
+  };
+  try {
+    var urlTheme = null;
+    try { urlTheme = new URLSearchParams(window.location.search).get("theme"); } catch (e2) { }
+    var saved = urlTheme || localStorage.getItem("rekhta-theme") || "system";
+    var known = ["system", "brown-light", "brown-dark", "green-light", "green-dark"];
+    if (known.indexOf(saved) === -1) saved = "system";
+    var resolved = saved;
+    if (saved === "system") {
+      resolved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "brown-dark" : "brown-light";
+    }
+    document.documentElement.setAttribute("data-theme", resolved);
+    document.documentElement.style.backgroundColor = THEME_BG[resolved] || THEME_BG["brown-dark"];
+  } catch (e) { }
+})();
+</script>
+<link rel="stylesheet" href="style.css?v=2b767c20b3" />
+</head>
+<body>
+<div class="shell">
+  <header class="topbar" role="tablist" aria-label="مینیو">
+    <div class="topbar-side topbar-side--start">
+      <div class="brand" aria-hidden="true">
+      
+      <svg class="brand-icon brand-logo" viewBox="0 0 1254 1254" width="56" height="56" aria-hidden="true" focusable="false"><path fill="#150e0a" d="M75,61 55,82 41,100.5 32,114.5 20,137.5 6,177.5 0,213.5 0,1040 6,1076 19,1114 35,1144 49,1164 62,1179.5 74,1191.5 97.5,1210.5 114.5,1221.5 137.5,1233.5 170.5,1245.5 191.5,1250.5 213.5,1253.5 1040,1253.5 1062,1250.5 1083,1245.5 1114,1234.5 1144,1218.5 1164,1204.5 1179.5,1191.5 1191.5,1179.5 1210.5,1156 1221.5,1139 1233.5,1116 1246.5,1080 1250.5,1062 1253.5,1039 1253.5,214.5 1250.5,191.5 1246.5,173.5 1233.5,137.5 1218.5,109.5 1190.5,73 1172.5,56 1156,43 1134,29 1114,19 1080,7 1040,0 214.5,0 177.5,6 139.5,19 112.5,33 97.5,43Z"/><path fill="#d6a51c" d="M166,522.5 164,529.5 164,933 172,949.5 179.5,956.5 187.5,960.5 202,962.5 218.5,958.5 258.5,952.5 292.5,949.5 319,949.5 320.5,948.5 380,950.5 430,956.5 488,968.5 535,984.5 557,997.5 567,1006.5 579.5,1021.5 594.5,1030.5 614.5,1034.5 639,1034.5 656,1031.5 667,1026.5 675,1020.5 686.5,1006 697.5,996.5 722.5,982.5 754.5,971.5 790.5,962.5 853.5,952.5 889.5,949.5 918,949.5 919.5,948.5 985,951.5 1057,962.5 1066,960.5 1075,955.5 1082.5,948 1087.5,939 1089.5,932 1089.5,530.5 1087.5,522.5 1082.5,513.5 1075,506 1066,501 1057,499 1039.5,499 1038,504.5 1038,899 1035.5,900 989,889 937,883 880.5,883 856.5,885 813.5,892 788.5,898 756.5,908 731.5,918 703.5,932 668.5,954 645,973 635.5,983 628,987 624.5,987 618.5,984 602.5,968 582,952 544,929 502,910 479,902 449,894 411,887 385,884 317.5,883 270.5,888 238.5,894 218,900 215.5,899 214.5,896 215.5,881 214.5,876 215.5,868 215.5,833.5 214.5,832 215.5,821 215.5,800.5 214.5,799 215.5,795 214.5,787 215.5,756.5 214.5,755 215.5,747 215.5,723.5 214.5,722 215.5,716 214.5,705 215.5,698 214.5,683 215.5,681 215.5,652.5 214.5,651 214.5,635.5 215.5,634 214.5,553.5 215.5,543.5 214.5,542 214.5,522.5 215.5,516.5 214.5,511.5 215.5,503.5 214.5,499.5 196.5,499 187.5,501 176,508 171,513.5Z"/><path fill="#f2e8cd" d="M259.5,454 254,459.5 253,462.5 253,849 255,853 257.5,854.5 265,854.5 291.5,849.5 325.5,846.5 371,846.5 403,849.5 433,854.5 472,864.5 515,880.5 542,893.5 563,905.5 598.5,929.5 601,928.5 603.5,925 603.5,570.5 595.5,555.5 575.5,534 553,517 537,507 488,483 448,469 393,456 346,450 297.5,449 271.5,451Z"/><path fill="#f2e7cd" d="M994,454 989,452 957,449 906.5,450 865.5,455 812.5,467 765.5,483 721.5,504 686.5,527 671,540 660,552.5 650,570.5 650,925 652.5,928.5 654.5,929.5 685.5,908.5 707.5,895.5 731.5,883.5 781.5,864.5 820.5,854.5 850.5,849.5 884.5,846.5 927,846.5 961,849.5 992.5,855 998.5,853 1000.5,849 1000.5,462.5Z"/><path d="M695.5,569.7 702.8,564.8 717.4,556.8 724.7,551.9 732,548.9 746.6,541.2 775.8,529.3 783.1,527.3 790.4,524.4 805,520.4 812.3,517.6 819.6,515.6 826.9,514.6 848.8,509 870.7,506 907.2,501.5 921.8,501.5 929.1,500.7 936.4,500.7M708.5,593.3 715.7,588.5 722.9,584.5 730.2,581.5 744.6,573.7 766.3,564.9 780.8,559.1 795.3,555.1 802.5,552.3 824.2,546.8 831.5,545.6 845.9,542 853.2,541 860.4,539.2 896.6,534.8 903.8,534.8 911.1,534 918.3,534 925.6,533.3 954.5,533.9M700.7,629.5 707.9,624.8 729.7,613.1 751.4,602.7 765.9,596.7 773.2,594 780.5,592 787.7,589 816.7,580.5 845.7,574.1 853,573.1 860.2,571.4 889.2,568 896.5,567.3 918.2,566.6 925.5,565.9 954.5,566.8M721.4,648.6 728.7,644.6 736,641.6 750.5,634.4 757.8,631.4 787,621.1 794.2,619.1 801.5,616.5 816.1,612.5 823.4,611.5 830.7,609.5 845.2,606.3 852.5,605.3 859.8,603.7 896.2,599.8 918.1,599.2 925.4,598.5 954.5,599.7M695.5,695.3 702.7,690.8 731.5,675.2 738.7,671.7 753.1,665.7 774.6,657.1 781.8,654.6 789,652.6 796.2,650 825,642.5 861,635.9 889.8,632.8 925.7,631.2 940.1,631.6 954.5,632.6M713.6,716.2 720.9,711.8 728.2,708.8 742.8,701.3 750.1,698.3 757.4,695.9 764.7,692.4 786.6,685 815.8,676.5 823.1,675.5 837.7,672 859.6,668.1 866.9,667.7 888.8,665.2 925.3,663.8 954.5,665.4M703.3,753.7 710.7,748.7 718,745.4 725.4,741.4 740.2,735 747.6,731 755,728 777.2,720.2 784.6,717.2 806.7,710.9 814.1,709.5 821.5,707.5 836.3,704.7 843.7,702.7 851.1,701.7 858.4,701.3 873.2,699 880.6,698.6 888,697.6 924.9,696.5 932.3,697.1 939.7,697.1 954.5,698.3M734.4,768.9 749,762.3 763.7,756.3 771,754 778.4,751 807.7,742.8 815.1,741.5 822.4,739.5 844.4,734.9 873.8,731.3 895.8,729.7 925.1,729.1 932.5,729.8 939.8,729.8 954.5,731.2M695.5,820.9 717.1,808.7 724.3,805.5 731.5,801.5 753.1,792.3 760.2,790.1 774.6,784.1 781.8,781.9 810.6,773.7 817.8,772.4 825,770.4 861,764.8 868.2,764.6 875.4,763.6 882.6,763.4 889.8,762.4 925.7,761.7 932.9,762.5 940.1,762.5 954.5,764.1M825,802.4 870.7,796 878.3,795.9 885.9,794.9 924,794.4 931.6,795.3 939.3,795.3 954.5,797" fill="none" stroke="#5e410a" stroke-opacity="0.95" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g class="underL0"><path d="M298.5,501 327.7,500.6 335,501.5 342.3,501.5 349.6,502.4 356.9,502.4 364.2,503.2 393.4,507 400.7,508.8 408,509.8 429.9,515.6 437.2,516.6 444.5,518.6 451.8,521.4 466.4,525.4 481,531.2 488.3,533.3 495.6,537.2 510.2,543 539.4,558.8M311.5,533.5 325.9,533.3 333.2,534 340.4,534 347.6,534.8 354.9,534.8 398.3,540.2 405.5,542 412.8,543 441.7,550.3 463.4,556.3 477.9,561.9 485.1,564.1 492.4,566.9 499.6,570.7 514.1,576.7 550.3,596.3 557.5,602.1M303.7,566.5 325.4,565.9 332.7,566.6 354.4,567.3 368.9,568.7 398,572.4 405.2,574.1 412.5,575.1 434.2,580.5 441.5,581.5 448.7,584.2 463.2,588.2 477.7,593.7 485,596 499.5,601.7 521.2,612.1 528.5,615.1 535.7,619.8 550.2,627.8 557.5,633.5M324.4,598.9 346.3,599.2 368.1,601 382.7,602.7 397.2,604.7 419.1,608.9 426.4,609.9 433.7,612.5 440.9,613.5 448.2,615.5 455.5,618.1 462.8,620.1 470.1,622.8 477.4,624.8 499.2,633.4 506.5,637 528.4,646.6 535.6,651.3 550.2,659.3 557.5,664.9M298.5,632.6 312.9,631.6 327.3,631.2 348.9,632.3 356.1,632.3 370.4,633.3 392,635.9 406.4,638.4 428,642.5 442.4,646 456.8,650 478.4,657.1 514.3,671.7 521.5,675.7 535.9,682.8 550.3,690.8 557.5,696.3M316.6,664.4 345.8,664.3 367.7,665.7 375,666.7 382.3,667.1 396.9,669.1 433.4,675.5 448,679.5 455.3,682 477.2,688.4 506.4,699.9 521,706.8 528.3,709.8 550.2,722.2 557.5,727.7M306.3,697.7 328.4,696.5 365.4,697.6 372.8,698.6 380.2,699 387.6,700.3 394.9,700.7 402.3,701.7 431.9,707.5 446.7,711.5 454.1,712.9 483.6,722.6 505.8,731.6 527.9,741.4 550.1,753.7 557.5,759.1M337.4,729.4 366.7,730.3 381.4,731.6 396.1,733.6 403.4,733.9 410.7,735.9 432.7,739.5 454.8,745.8 462.1,747 469.4,749.8 484.1,754.3 506.1,763.3 528.1,772.9 550.2,785.2 557.5,790.5M298.5,764.1 312.9,762.5 320.1,762.5 327.3,761.7 370.4,762.6 377.6,763.6 384.8,763.8 428,770.4 435.2,772.4 442.4,773.7 471.2,781.9 478.4,784.1 492.8,790.1 499.9,792.3 514.3,798.3 521.5,802.3 535.9,808.7 550.3,816.7 557.5,821.9M428,802.4 450.9,808.4 458.5,809.7 466.1,812.6 481.3,816.8 496.6,822.8 519.4,832.1 534.6,840.1 542.3,843.2 557.5,853.3" fill="none" stroke="#5e410a" stroke-opacity="0.95" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g><g class="underL1"><path d="M303.7,500.9 325.8,500.6 333.1,501.5 340.5,501.5 347.9,502.4 355.2,502.4 392.1,507 399.4,508.8 406.8,509.8 414.2,511.7 421.5,512.7 451,520.6 458.4,523.3 465.7,525.4 473.1,528.3 480.4,530.3 495.2,536.2 502.5,540 509.9,543 539.4,558.8M324.4,533.5 331.7,534 346.3,534 368.1,536.4 397.2,540.2 404.5,542 411.8,543 419.1,544.8 426.4,545.8 433.7,548.6 440.9,549.6 448.2,551.6 455.5,554.3 462.8,556.3 470.1,559.1 477.4,561.1 499.2,569.9 506.5,573.7 528.4,583.5 535.6,588.3 550.2,596.3 557.5,602.1M298.5,566.8 327.3,565.9 334.5,566.6 356.1,567.3 370.4,568.7 392,571.4 399.2,573.1 420.8,576.8 442.4,582.2 456.8,586.2 464,589 471.2,591 514.3,608.4 550.3,627.8 557.5,633.5M316.6,598.9 345.8,599.2 367.7,601 382.3,602.7 396.9,604.7 418.8,608.9 426.1,609.9 433.4,611.5 448,615.5 455.3,618.1 462.6,620.1 469.9,622.8 477.2,624.8 506.4,636.4 521,643.6 528.3,646.6 535.6,651.3 550.2,659.3 557.5,664.9M306.3,632.1 328.4,631.2 343.2,631.7 358,632.8 365.4,632.8 380.2,634.3 387.6,635.9 402.3,637.4 431.9,643.5 446.7,647.5 454.1,649 483.6,659.1 505.8,668.1 520.6,675.2 527.9,678.2 550.1,690.8 557.5,696.3M337.4,664.3 344.7,664.3 374,666.2 396.1,669.1 403.4,669.6 410.7,671.6 432.7,675.5 447.4,679.5 454.8,682 462.1,683.4 484.1,690.9 506.1,699.9 520.8,706.8 528.1,709.8 550.2,722.2 557.5,727.7M298.5,698.3 312.9,697.1 320.1,697.1 327.3,696.5 356.1,697.2 370.4,698 392,700.3 428,706.5 435.2,708.5 442.4,709.9 471.2,718.2 478.4,720.6 492.8,726.6 499.9,729 514.3,735 521.5,739 535.9,745.7 550.3,753.7 557.5,759.1M428,738.5 450.9,744.5 458.5,746 466.1,748.8 481.3,753.3 504.2,762.3 519.4,768.9 534.6,776.9 542.3,780.2 557.5,790.5M298.5,764.1 312.9,762.5 320.1,762.5 327.3,761.7 370.4,762.6 377.6,763.6 384.8,763.8 428,770.4 435.2,772.4 442.4,773.7 471.2,781.9 478.4,784.1 492.8,790.1 499.9,792.3 514.3,798.3 521.5,802.3 535.9,808.7 550.3,816.7 557.5,821.9M311.5,795.3 318.7,795.3 325.9,794.4 354.9,794.6 369.3,794.9 376.6,795.9 383.8,796 427.2,802.4 434.5,804.4 441.7,805.6 477.9,815.8 485.1,818.7 492.4,820.8 521.3,833.1 528.6,837.1 535.8,840.2 550.3,848.2 557.5,853.3" fill="none" stroke="#5e410a" stroke-opacity="0.95" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g><g class="flipper"><g class="lift"><path fill="#f2e8cd" d="M259.5,454 254,459.5 253,462.5 253,849 255,853 257.5,854.5 265,854.5 291.5,849.5 325.5,846.5 371,846.5 403,849.5 433,854.5 472,864.5 515,880.5 542,893.5 563,905.5 598.5,929.5 601,928.5 603.5,925 603.5,570.5 595.5,555.5 575.5,534 553,517 537,507 488,483 448,469 393,456 346,450 297.5,449 271.5,451Z"/><g class="face-front"><path d="M298.5,501 327.7,500.6 335,501.5 342.3,501.5 349.6,502.4 356.9,502.4 364.2,503.2 393.4,507 400.7,508.8 408,509.8 429.9,515.6 437.2,516.6 444.5,518.6 451.8,521.4 466.4,525.4 481,531.2 488.3,533.3 495.6,537.2 510.2,543 539.4,558.8M311.5,533.5 325.9,533.3 333.2,534 340.4,534 347.6,534.8 354.9,534.8 398.3,540.2 405.5,542 412.8,543 441.7,550.3 463.4,556.3 477.9,561.9 485.1,564.1 492.4,566.9 499.6,570.7 514.1,576.7 550.3,596.3 557.5,602.1M303.7,566.5 325.4,565.9 332.7,566.6 354.4,567.3 368.9,568.7 398,572.4 405.2,574.1 412.5,575.1 434.2,580.5 441.5,581.5 448.7,584.2 463.2,588.2 477.7,593.7 485,596 499.5,601.7 521.2,612.1 528.5,615.1 535.7,619.8 550.2,627.8 557.5,633.5M324.4,598.9 346.3,599.2 368.1,601 382.7,602.7 397.2,604.7 419.1,608.9 426.4,609.9 433.7,612.5 440.9,613.5 448.2,615.5 455.5,618.1 462.8,620.1 470.1,622.8 477.4,624.8 499.2,633.4 506.5,637 528.4,646.6 535.6,651.3 550.2,659.3 557.5,664.9M298.5,632.6 312.9,631.6 327.3,631.2 348.9,632.3 356.1,632.3 370.4,633.3 392,635.9 406.4,638.4 428,642.5 442.4,646 456.8,650 478.4,657.1 514.3,671.7 521.5,675.7 535.9,682.8 550.3,690.8 557.5,696.3M316.6,664.4 345.8,664.3 367.7,665.7 375,666.7 382.3,667.1 396.9,669.1 433.4,675.5 448,679.5 455.3,682 477.2,688.4 506.4,699.9 521,706.8 528.3,709.8 550.2,722.2 557.5,727.7M306.3,697.7 328.4,696.5 365.4,697.6 372.8,698.6 380.2,699 387.6,700.3 394.9,700.7 402.3,701.7 431.9,707.5 446.7,711.5 454.1,712.9 483.6,722.6 505.8,731.6 527.9,741.4 550.1,753.7 557.5,759.1M337.4,729.4 366.7,730.3 381.4,731.6 396.1,733.6 403.4,733.9 410.7,735.9 432.7,739.5 454.8,745.8 462.1,747 469.4,749.8 484.1,754.3 506.1,763.3 528.1,772.9 550.2,785.2 557.5,790.5M298.5,764.1 312.9,762.5 320.1,762.5 327.3,761.7 370.4,762.6 377.6,763.6 384.8,763.8 428,770.4 435.2,772.4 442.4,773.7 471.2,781.9 478.4,784.1 492.8,790.1 499.9,792.3 514.3,798.3 521.5,802.3 535.9,808.7 550.3,816.7 557.5,821.9M428,802.4 450.9,808.4 458.5,809.7 466.1,812.6 481.3,816.8 496.6,822.8 519.4,832.1 534.6,840.1 542.3,843.2 557.5,853.3" fill="none" stroke="#5e410a" stroke-opacity="0.95" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g><g class="face-back" transform="translate(1254 0) scale(-1 1)"><path d="M825,514.6 848.9,509 856.8,508 864.8,506.1 872.7,505.1 896.6,502.4 904.5,502.4 912.5,501.5 920.5,501.5 928.4,500.7 936.4,500.7M695.5,601.1 702.7,596.3 738.7,576.7 781.8,559.1 789,557.1 796.2,554.3 810.6,550.3 832.2,544.8 839.4,543.8 846.6,542 853.8,541 861,539.2 889.8,535.6 896.9,534.8 904.1,534.8 911.3,534 918.5,534 925.7,533.3 954.5,533.9M734.4,611.1 749,603.7 778.4,592 785.7,590 793.1,587.2 807.7,583.2 844.4,574.1 873.8,569.7 895.8,567.3 917.8,566.6 925.1,565.9 954.5,566.8M703.3,659.3 710.7,654.3 725.4,646.6 732.8,643 740.2,640 747.6,636 755,633 784.6,621.8 791.9,619.8 799.3,617.1 821.5,611.5 836.3,608.3 843.7,606.3 858.4,604.7 865.8,603 873.2,602 888,600.4 895.4,599.8 917.6,599.2 924.9,598.5 954.5,599.7M713.6,684.8 720.9,680.2 728.2,677.2 742.8,669.7 757.4,664.1 764.7,660.6 786.6,653 815.8,644.5 823.1,643.5 845,638.4 859.6,635.9 888.8,632.8 925.3,631.2 939.9,631.6 954.5,632.6M695.5,726.7 702.7,722.2 717.1,714.2 724.3,710.8 731.5,706.8 738.7,703.3 753.1,697.3 760.2,694.9 774.6,688.9 781.8,686.4 810.6,678 825,674.5 861,668.1 868.2,667.7 896.9,664.7 918.5,664.3 925.7,663.8 954.5,665.4M721.4,743.4 728.7,739.4 757.8,726.6 779.7,719.2 801.5,712.5 816.1,708.5 823.4,707.5 830.7,705.5 859.8,700.3 867.1,700 888.9,697.6 925.4,696.5 932.6,697.1 939.9,697.1 954.5,698.3M700.7,786.5 715.2,778.2 722.4,774.9 729.7,770.9 765.9,755.3 780.5,751 787.7,748 816.7,740.5 831.2,737.5 860.2,732.6 882,731 889.2,730 925.5,729.1 932.7,729.8 940,729.8 954.5,731.2M708.5,813.7 722.9,805.5 737.4,799.3 744.6,795.3 751.9,793.1 766.3,787.1 773.6,784.9 780.8,781.9 802.5,775.7 809.8,774.4 817,772.4 824.2,771.2 831.5,769.4 860.4,764.8 867.7,764.6 874.9,763.6 882.1,763.4 889.4,762.4 925.6,761.7 932.8,762.5 940,762.5 954.5,764.1M695.5,852.3 717.1,840.2 724.3,837.1 731.5,833.1 753.1,824 760.2,821.8 774.6,815.8 810.6,805.6 817.8,804.4 825,802.4 861,797 868.2,796.9 875.4,795.9 882.6,795.8 889.8,794.8 925.7,794.4 932.9,795.3 940.1,795.3 954.5,797" fill="none" stroke="#5e410a" stroke-opacity="0.95" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g><path class="shade" fill="#150e0a" d="M259.5,454 254,459.5 253,462.5 253,849 255,853 257.5,854.5 265,854.5 291.5,849.5 325.5,846.5 371,846.5 403,849.5 433,854.5 472,864.5 515,880.5 542,893.5 563,905.5 598.5,929.5 601,928.5 603.5,925 603.5,570.5 595.5,555.5 575.5,534 553,517 537,507 488,483 448,469 393,456 346,450 297.5,449 271.5,451Z"/></g></g><path fill="#d6a51c" d="M581.5,153 571.5,157 567,160.5 562,167.5 559,178.5 560,186.5 559,191.5 559,222 560,223.5 560,239 559,240.5 560,299 559,307 558,308 483.5,308 476.5,311 472,315.5 469,322.5 469,330 471,335 479,344.5 614,479.5 620.5,483.5 629,484.5 639.5,479.5 778.5,340.5 784.5,330 784.5,321.5 781.5,315.5 778,312 770,308 695.5,308 693.5,306 693.5,172.5 689.5,164.5 684.5,159 672,153Z"/></svg>
+      
+    </div>
+      <div id="limit-chip" class="limit-chip" hidden>
+        <button id="limit-chip-toggle" type="button" class="limit-chip-toggle" aria-expanded="false" aria-controls="today-pop" aria-haspopup="true">
+          <span id="limit-chip-text" class="limit-chip-text" role="status"></span>
+        </button>
+        <div id="today-pop" class="today-pop" hidden>
+          <div class="today-pop-limit">
+            <span id="limit-chip-time" class="limit-chip-time"></span>
+            <button id="limit-chip-request" type="button" class="link-btn limit-chip-btn" hidden>مزید کی درخواست</button>
+          </div>
+          <h3 class="today-pop-title">آج مکمل ہوئی کتابیں</h3>
+          <ul id="today-done" class="today-list"></ul>
+          <h3 class="today-pop-title">شروع کی ہوئی، نامکمل کتابیں</h3>
+          <ul id="today-started" class="today-list"></ul>
+        </div>
+      </div>
+      <button class="nav-item is-active" data-view="download" data-tip="ڈاؤن لوڈ کریں" data-tip-edge="start" role="tab" aria-selected="true">
+        <span class="nav-icon" id="nav-icon-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="dl-arrow"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/></g><path class="dl-tray" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg></span>
+        <span class="nav-label">ڈاؤن لوڈ کریں</span>
+      </button>
+    </div>
+    <button class="nav-item" data-view="queue" data-tip="ڈاؤن لوڈ قطار" role="tab" aria-selected="false">
+        <span class="nav-icon" id="nav-icon-queue"><svg viewBox="0 0 24 24" fill="none"><path class="q-row q-row-1" fill="currentColor" d="M3 6c0-1.657 1.343-3 3-3h12c1.657 0 3 1.343 3 3s-1.343 3-3 3H6c-1.657 0-3-1.343-3-3"/><path class="q-row q-row-2" fill="currentColor" d="M3 13.875c0-.621.504-1.125 1.125-1.125h15.75c.621 0 1.125.504 1.125 1.125s-.504 1.125-1.125 1.125H4.125C3.504 15 3 14.496 3 13.875"/><path class="q-row q-row-3" fill="currentColor" d="M4.125 18.75c-.621 0-1.125.504-1.125 1.125s.504 1.125 1.125 1.125h15.75c.621 0 1.125-.504 1.125-1.125s-.504-1.125-1.125-1.125z"/></svg></span>
+        <span class="nav-label">ڈاؤن لوڈ قطار</span>
+      </button>
+    <div class="topbar-side topbar-side--end">
+      <button class="nav-item" data-view="search" data-tip="تلاش کتاب" role="tab" aria-selected="false">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 22H5.5a1 1 0 0 1 0-5h4.501"/><path d="m21 22-1.879-1.878"/><path d="M3 19.5v-15A2.5 2.5 0 0 1 5.5 2H18a1 1 0 0 1 1 1v8"/><circle cx="17" cy="18" r="3"/></svg></span>
+        <span class="nav-label">تلاش کتاب</span>
+      </button>
+      <div class="nav-peripheral">
+      <button class="nav-item nav-item--icon" data-view="history" data-tip="ہسٹری" role="tab" aria-selected="false">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="nav-label">ہسٹری</span>
+      </button>
+      <button class="nav-item nav-item--icon nav-settings" data-view="settings" data-tip="ترتیبات" data-tip-edge="end" role="tab" aria-selected="false">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span class="nav-label">ترتیبات</span>
+      </button>
+    </div>
+    </div>
+  </header>
+  <main class="content">
+    <div id="site-notice" class="update-bar site-notice" role="status" hidden></div>
+    <div id="update-bar" class="update-bar has-x" role="status" hidden>
+      <button type="button" class="dialog-x" data-close="update" aria-label="بند کریں" title="بند کریں"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <span id="update-bar-text" class="update-bar-text"></span>
+      <button id="update-bar-now" type="button" class="btn-secondary">ابھی لگائیں</button>
+      <button id="update-bar-later" type="button" class="btn-secondary update-secondary">بعد میں</button>
+    </div>
+    <div id="updated-note" class="update-bar updated-note has-x" role="status" hidden>
+      <button type="button" class="dialog-x" data-close="updated" aria-label="بند کریں" title="بند کریں"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <span id="updated-note-text" class="update-bar-text"></span>
+      <button id="updated-note-more" type="button" class="btn-secondary">تفصیل</button>
+      <div id="updated-note-details" class="update-note-line updated-note-details" hidden></div>
+    </div>
+    <div id="run-strip" class="update-bar run-strip" role="status" hidden>
+      <span class="run-strip-text"><span id="run-strip-text"></span> <b id="run-strip-percent"></b></span>
+      <button id="run-strip-pause" type="button" class="btn-secondary"></button>
+      <button id="run-strip-open" type="button" class="link-btn">ڈاؤن لوڈ ٹیب دیکھیں</button>
+      <button id="run-strip-x" type="button" class="strip-x" aria-label="بند کریں" title="بند کریں"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    
+    <section id="view-download" class="view is-active">
+      <div id="home-update-sign" class="update-bar home-update-sign" role="status" hidden>
+        <span id="home-update-text" class="update-bar-text">نئی اپ ڈیٹ موجود ہے</span>
+        <button id="home-update-now" type="button" class="btn-secondary">اپ ڈیٹ کریں</button>
+        <button id="home-update-more" type="button" class="btn-secondary update-secondary" aria-expanded="false"><svg class="update-info-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 11V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.9" r="1.1" fill="currentColor"/></svg><span>تفصیل</span></button>
+        <button id="home-update-later" type="button" class="btn-secondary update-secondary">بعد میں</button>
+        <p id="home-update-details" class="home-update-details update-note-line" hidden></p>
+      </div>
+      <div class="page-header">
+        <h1>ڈاؤن لوڈ کریں</h1>
+        <p id="welcome-line" class="welcome-line"></p>
+        <p>کتاب کا لنک درج کریں، باقی کام ہم پر چھوڑ دیں</p>
+      </div>
+      <div class="panel-card">
+        <div id="clip-chip" class="clip-chip" hidden>
+          <span class="clip-chip-text">ایک کتاب کا لنک کاپی شدہ ہے: <b id="clip-chip-name"></b></span>
+          <span class="clip-chip-actions">
+            <button id="clip-chip-download" type="button" class="btn-secondary">ڈاؤن لوڈ</button>
+            <button id="clip-chip-queue" type="button" class="btn-secondary">قطار میں</button>
+            <button id="clip-chip-close" type="button" class="btn-secondary clip-chip-x" aria-label="بند کریں">×</button>
+          </span>
+        </div>
+        <form id="download-form" class="form" autocomplete="off">
+          <label class="field" for="book-url">
+            <span class="field-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 14.5L14.5 9.5M8 12L6 14C4.5 15.5 4.5 18 6 19.5C7.5 21 10 21 11.5 19.5L14 17M16 12L18 10C19.5 8.5 19.5 6 18 4.5C16.5 3 14 3 12.5 4.5L10 7" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <input id="book-url" type="text" maxlength="600" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="https://www.rekhta.org/ebooks/…" dir="ltr" spellcheck="false" />
+            <button id="url-clear-btn" type="button" class="field-clear" title="لنک صاف کریں" aria-label="لنک صاف کریں"><svg viewBox="0 0 24 24" fill="none"><path d="M7 7L17 17M17 7L7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </label>
+          <button id="download-btn" type="submit" class="btn">
+            <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="btn-label">ڈاؤن لوڈ کریں</span>
+          </button>
+        </form>
+        <p class="sample-row" hidden><button id="sample-book-btn" type="button" class="link-btn" title="ایک چھوٹی کتاب ڈاؤن لوڈ کر کے ایپ آزما کر دیکھیں">نمونہ کتاب آزمائیں</button></p>
+        <section id="status" class="status" hidden>
+          <div class="status-row">
+            <span id="status-icon" class="status-icon spin"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--accent)" stroke-opacity="0.25" stroke-width="2.2"/><path d="M21 12A9 9 0 0 0 12 3" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+            <span id="status-text" class="status-text">کتاب کی معلومات حاصل کی جا رہی ہیں…</span>
+            <span id="status-percent" class="status-percent">0%</span>
+          </div>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
+          <p id="status-sub" class="status-sub"></p>
+          <div class="status-actions">
+            <button id="pause-btn" type="button" class="btn-secondary btn-pause">
+              <span id="pause-btn-icon" class="btn-icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/></svg></span>
+              <span id="pause-btn-label">روکیں</span>
+            </button>
+            <button id="move-to-queue-btn" type="button" class="btn-secondary">
+              <span class="btn-icon-sm"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="3" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="4" y="11" width="16" height="3" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="4" y="16" width="10" height="3" rx="1" stroke="currentColor" stroke-width="1.4"/></svg></span>
+              قطار میں منتقل کریں
+            </button>
+            <button id="discard-btn" type="button" class="btn-secondary danger">
+              <span class="btn-icon-sm"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7H19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9 7V5.5C9 4.9 9.4 4.5 10 4.5H14C14.6 4.5 15 4.9 15 5.5V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 7L7.7 18.5C7.75 19.3 8.4 20 9.2 20H14.8C15.6 20 16.25 19.3 16.3 18.5L17 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 10.5V16.5M14 10.5V16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+              خارج کریں
+            </button>
+          </div>
+        </section>
+        <section id="result" class="result" hidden>
+          <span class="result-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="var(--success)" stroke-width="1.8"/><path d="M8 12.5L10.8 15.3L16 9.5" stroke="var(--success)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p class="result-title">کتاب کامیابی سے تیار ہو گئی</p>
+          <p id="result-path" class="result-path"></p>
+          <div class="result-actions">
+            <button id="open-folder-btn" class="btn-secondary">
+              <span class="btn-icon-sm"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5C4 6.7 4.7 6 5.5 6H9.5L11.5 8H18.5C19.3 8 20 8.7 20 9.5V17.5C20 18.3 19.3 19 18.5 19H5.5C4.7 19 4 18.3 4 17.5V7.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+              فولڈر کھولیں
+            </button>
+            <button id="open-book-btn" class="btn-secondary">
+              <span class="btn-icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg></span>
+              کتاب کھولیں
+            </button>
+            <button id="download-another-btn" class="btn-secondary">ایک اور کتاب ڈاؤن لوڈ کریں</button>
+          </div>
+        </section>
+        <section id="result-missing" class="result" hidden>
+          <span class="error-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--accent)" stroke-width="1.6"/><path d="M12 11V16.3" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1" fill="var(--accent)"/></svg></span>
+          <p class="result-title">فائل اپنی جگہ سے ہٹا دی گئی ہے یا موجود نہیں۔</p>
+          <div class="result-actions">
+            <button id="redownload-btn" class="btn-secondary">دوبارہ ڈاؤن لوڈ کریں</button>
+            <button id="addqueue-missing-btn" class="btn-secondary">قطار میں شامل کریں</button>
+            <button id="discard-missing-btn" class="btn-secondary danger">حذف کریں</button>
+          </div>
+        </section>
+        <section id="error" class="error" role="alert" hidden>
+          <span class="error-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--accent)" stroke-width="1.6"/><path d="M12 11V16.3" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1" fill="var(--accent)"/></svg></span>
+          <p id="error-text" class="error-text"></p>
+          <button id="error-update-btn" type="button" class="btn-secondary" hidden>اپ ڈیٹ کریں</button>
+          <div id="error-partial-actions" class="result-actions" hidden>
+            <button id="error-retry-btn" type="button" class="btn-secondary">دوبارہ کوشش کریں</button>
+            <button id="error-partial-btn" type="button" class="btn-secondary">حاصل شدہ صفحات کی کتاب بنائیں</button>
+          </div>
+        </section>
+      </div>
+    </section>
+    
+    <section id="view-queue" class="view">
+      <div class="page-header">
+        <h1>ڈاؤن لوڈ قطار</h1>
+        <p>ایک سے زیادہ کتابیں شامل کریں اور خودکار طور پر سبھی ڈاؤن لوڈ کریں</p>
+      </div>
+      <div id="queue-update-bar" class="update-bar queue-update-bar" role="status" hidden>
+        <span class="update-bar-text">ایپ کا ورژن پرانا ہے، اس لیے ڈاؤن لوڈ رکے ہوئے ہیں۔ ایک بار اپ ڈیٹ لگائیں، پھر پوری قطار چل پڑے گی۔</span>
+        <button id="queue-update-btn" type="button" class="btn-secondary">اپ ڈیٹ کریں</button>
+      </div>
+      <div class="panel-card">
+        <form id="queue-bulk-form" class="form bulk-form">
+          <label class="field-label" for="queue-bulk-text">ایک یا زیادہ لنک شامل کریں</label>
+          <div class="bulk-field-wrap">
+            <textarea id="queue-bulk-text" maxlength="40000" dir="ltr" spellcheck="false" autocomplete="off"></textarea>
+            <div id="queue-bulk-placeholder" class="bulk-placeholder" aria-hidden="true">
+              ہر دوسرے لنک سے پہلے اسپیس
+              <span class="key-icon key-icon-wide" title="Space">Space</span>
+              دیں یا
+              <span class="key-icon" title="Enter"><svg viewBox="0 0 24 24" fill="none"><path d="M18 6.5V11.5C18 12.6 17.1 13.5 16 13.5H7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.3 10.3L7 13.5L10.3 16.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="latin-key-word">Enter</span>
+              دبا کر نئی لائن میں جائیں۔
+            </div>
+          </div>
+          <button id="queue-bulk-submit-btn" type="submit" class="btn btn-compact">
+            <span class="btn-icon-sm"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="3.2" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="4" y="11.4" width="16" height="3.2" rx="1" stroke="currentColor" stroke-width="1.4"/><circle cx="18.3" cy="18.3" r="4.2" fill="var(--surface)" stroke="currentColor" stroke-width="1.3"/><path d="M18.3 16.3V20.3M16.3 18.3H20.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+            شامل کریں
+          </button>
+        </form>
+      </div>
+      <div class="queue-accordion">
+        <div class="queue-header-split">
+          <span class="queue-tab-shape" id="queue-tab-shape" data-active="primary" aria-hidden="true"><svg class="tab-cap tab-cap--l" viewBox="0 0 20 57" aria-hidden="true"><path class="cap-fill" d="M10.5 47A9.5 9.5 0 0 1 1 56.5L1 57L11 57L11 47Z"/><path class="cap-line" d="M20 .5A9.5 9.5 0 0 0 10.5 10L10.5 47A9.5 9.5 0 0 1 1 56.5"/></svg><svg class="tab-cap tab-cap--r" viewBox="0 0 20 57" aria-hidden="true"><path class="cap-fill" d="M10.5 47A9.5 9.5 0 0 1 1 56.5L1 57L11 57L11 47Z"/><path class="cap-line" d="M20 .5A9.5 9.5 0 0 0 10.5 10L10.5 47A9.5 9.5 0 0 1 1 56.5"/></svg></span>
+          <button class="queue-header-zone queue-header-zone--primary is-active" type="button" data-queue="primary" aria-expanded="true">
+            <span class="queue-section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 19 3 3 3-3"/><path d="M19 16v6"/><path d="M21 12.536V5"/><path d="M3 12A9 3 0 0 0 15.182 14.806"/><path d="M3 5V19A9 3 0 0 0 13.318 21.968"/><ellipse cx="12" cy="5" rx="9" ry="3"/></svg></span>
+            <span class="queue-section-title">حالیہ قطار</span>
+            <span id="primary-badge" class="queue-count-badge" hidden>0</span>
+            <span class="queue-chevron"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          
+          </button>
+          <button class="queue-header-zone queue-header-zone--secondary" type="button" data-queue="secondary" aria-expanded="false">
+            <span class="queue-section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span>
+            <span class="queue-section-title">ثانوی قطار</span>
+            <span id="secondary-badge" class="queue-count-badge" hidden>0</span>
+            <span class="queue-chevron"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          
+          </button>
+        </div>
+        <div id="queue-note-wrap" class="queue-note-wrap">
+  <p id="queue-gap-note" class="queue-gap-note" role="status"><span id="queue-slot-main" class="qs-main">قطار فی الحال موقوف ہے</span><span id="queue-total-note" class="queue-total-note" hidden></span></p>
+        </div>
+        
+        <section class="queue-section queue-section--primary is-expanded" id="queue-section-primary">
+          <div class="queue-section-body">
+            <div class="queue-section-inner">
+              <div class="queue-toolbar">
+                <button id="primary-start-btn" class="btn">
+                  <span id="primary-start-icon" class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9L7 12L10 15"/><path d="M16 9L13 12L16 15"/><circle cx="12" cy="12" r="10"/></svg></span>
+                  <span id="primary-start-label">قطار چلائیں</span>
+                </button>
+                <label class="select-all-label">
+                  <input type="checkbox" id="primary-select-all" />
+                  سب منتخب کریں
+                </label>
+                <button id="primary-move-btn" class="btn-secondary" disabled>
+                  <span>ثانوی قطار میں منتقل کریں</span>
+                  <span class="btn-icon-sm btn-icon-flip-x"><svg viewBox="0 0 24 24" fill="none"><path d="M6 10C6 16 9.5 19 12 19C14.5 19 18 16 18 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M18 11V4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14.7 7.5L18 4.2L21.3 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <button id="primary-retry-btn" class="link-btn" hidden>ناکام دوبارہ کوشش کریں</button>
+                <button id="primary-clear-btn" class="link-btn danger-link">فہرست صاف کریں</button>
+              </div>
+              <ul id="primary-list" class="queue-list"></ul>
+              <p id="primary-empty" class="empty-note">حالیہ قطار خالی ہے — اوپر سے کتابوں کے لنک شامل کریں۔</p>
+            </div>
+          </div>
+        </section>
+        
+        <section class="queue-section queue-section--secondary is-collapsed" id="queue-section-secondary">
+          <div class="queue-section-body">
+            <div class="queue-section-inner">
+              <div class="queue-toolbar">
+                <span class="btn queue-toolbar-spacer" aria-hidden="true">
+                  <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9L7 12L10 15"/><path d="M16 9L13 12L16 15"/><circle cx="12" cy="12" r="10"/></svg></span>
+                  <span>قطار چلائیں</span>
+                </span>
+                <label class="select-all-label">
+                  <input type="checkbox" id="secondary-select-all" />
+                  سب منتخب کریں
+                </label>
+                <button id="secondary-move-btn" class="btn-secondary" disabled>
+                  <span class="btn-icon-sm"><svg viewBox="0 0 24 24" fill="none"><path d="M6 10C6 16 9.5 19 12 19C14.5 19 18 16 18 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M18 11V4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14.7 7.5L18 4.2L21.3 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  حالیہ قطار میں منتقل کریں
+                </button>
+                <button id="secondary-clear-btn" class="link-btn danger-link">فہرست صاف کریں</button>
+              </div>
+              <ul id="secondary-list" class="queue-list queue-list--secondary"></ul>
+              <p id="secondary-empty" class="empty-note">ثانوی قطار خالی ہے۔</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div id="queue-hold-spacer" aria-hidden="true"></div>
+    </section>
+    
+    <section id="view-search" class="view">
+      <div class="page-header">
+        <h1>تلاش کتاب</h1>
+        <p>ریختہ اور صوفی نامہ کی ویب سائٹس پر موجود کتابیں تلاش کریں</p>
+      </div>
+      <div class="panel-card">
+        <form id="search-form" class="form">
+          <div class="search-query-row">
+          <label class="field" for="search-query-input">
+            <span class="field-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 14.5L14.5 9.5M8 12L6 14C4.5 15.5 4.5 18 6 19.5C7.5 21 10 21 11.5 19.5L14 17M16 12L18 10C19.5 8.5 19.5 6 18 4.5C16.5 3 14 3 12.5 4.5L10 7" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <input id="search-query-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" maxlength="100" placeholder="کتاب کا نام لکھیں..." dir="rtl" spellcheck="false" />
+          </label>
+            <button id="search-clear-btn" type="button" class="link-btn danger-link search-clear-btn" data-tip="نتائج صاف کریں" data-tip-when="hidden:.hc-text" aria-label="نتائج صاف کریں"><span class="hc-text">نتائج صاف کریں</span><span class="hc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 7H19.5M9.5 7V5C9.5 4.4 9.9 4 10.5 4H13.5C14.1 4 14.5 4.4 14.5 5V7M6.5 7L7.3 19C7.3 19.6 7.8 20 8.4 20H15.6C16.2 20 16.7 19.6 16.7 19L17.5 7M10 11V16M14 11V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          </div>
+          <div class="search-actions-row">
+            <button id="search-submit-btn" type="submit" class="btn btn-compact">
+              <span class="btn-icon-sm"><svg class="ic-search" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M15.2 15.2L19.5 19.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ic-stop" viewBox="0 0 24 24" fill="none" hidden><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg></span>
+              <span id="search-submit-label">تلاش کریں</span>
+            </button>
+            <div class="segmented site-toggle" id="search-site-toggle" role="radiogroup" aria-label="ویب سائٹ">
+              <span class="seg-highlight" data-group="search-site"></span>              <button type="button" class="seg-btn site-btn is-active" data-site="rekhta" role="radio" aria-checked="true" title="ریختہ"><svg class="site-logo site-logo--rekhta" viewBox="0 0 448 70.60813" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-label="ریختہ"><path d="M167.46152,244.3c-6.267-5.61951-15.45251-8.42818-27.12238-8.42818-22.36706,0-37.92729,11.67-37.92729,28.41851a24.10359,24.10359,0,0,0,10.58938,20.098c6.37578,4.43011,16.74853,6.91564,29.28358,6.91564,19.55731,0,30.14658-6.05155,33.71271-18.90984H172.648c-3.13409,10.04853-11.99431,15.34371-25.39333,15.34371-14.0466,0-21.17864-7.34758-21.39527-21.93491h50.57C177.39618,258.76,173.29656,249.48642,167.46152,244.3Zm-12.75047,17.72033H125.53628c-.10891-1.18831-.10891-2.0524-.10891-2.701a32.17421,32.17421,0,0,1,2.59324-12.534c2.48542-6.26807,5.83493-8.42927,12.75047-8.42927,4.86324,0,8.32047,1.837,10.69818,5.72722a26.4391,26.4391,0,0,1,3.56613,13.72346A34.03833,34.03833,0,0,1,154.71105,262.02037Z" transform="translate(-32 -220.69593)"/><path d="M232.7301,254.56508c6.15927-6.267,17.18069-10.80589,26.47393-11.02131v-3.13409H224.19421v3.13409c8.32047.43193,10.265,1.18831,10.265,3.88916,0,1.29722-2.26891,3.67384-4.97085,5.29529l-22.36706,13.61455V220.69593c-12.31842.43193-15.236.53975-31.66031.75627v3.67373H185.8339V285.2525h-9.83311v3.566h40.19729v-3.566h-9.07673V270.98939l7.5642-4.75444L228.3001,285.2525h-5.94275v3.566h41.06127v-3.566h-7.6718Z" transform="translate(-32 -220.69593)"/><path d="M350.40777,261.04857c0-6.42157-1.412-12.69781-6.4824-17.82913-4.53891-4.64662-11.02251-6.80782-20.53118-6.80782-11.88649,0-19.77382,3.45831-25.28453,11.13022V220.69593c-13.0748.43193-15.77684.53975-32.6332.75627l.10782,3.67373h10.48156l.32433,60.12657H265.69308v3.566H309.131v-3.566H298.10966V260.4c.0629-4.89039.79846-10.43119,3.2418-13.0748a18.8043,18.8043,0,0,1,13.93878-6.48349c8.21166,0,12.85829,5.40289,12.85829,15.236V285.2525h-10.8048v3.566h43.43789v-3.566H350.40777Z" transform="translate(-32 -220.69593)"/><path d="M392.33152,285.79335a6.28745,6.28745,0,0,1-5.72722-3.2418c-.97289-1.62144-1.0806-2.59313-1.0806-8.7524V243.43486h14.69515l-.00164-3.12558H385.741l-.10956-17.51221h-2.70085c-4.971,13.39793-11.13022,17.61262-26.1496,17.72033v2.91747h8.10384v30.79633c0,3.45722.97289,7.77951,2.37771,9.72529,2.91747,4.43,8.86022,6.80673,16.96406,6.80673,13.52712,0,16.46912-6.39747,16.94935-7.93334l-1.73057-.98935A8.267,8.267,0,0,1,392.33152,285.79335Z" transform="translate(-32 -220.69593)"/><path d="M86.9409,238.29715c-6.77884,0-13.269,3.259-16.42959,10.30281l-.06269-9.67893H67.70471c-1.57958,3.84893-3.37655,7.818-6.69695,10.91055-8.08771,6.80226-18.44215,6.51739-18.44215,6.51739v.00218H35.53582v2.94723h7.02979v25.81033H32v3.5573H81.07154l.01505-3.5573H70.5113V260.99385a28.476,28.476,0,0,1,1.72556-9.91793,15.22426,15.22426,0,0,1,14.704-10.5231c5.065,0,9.41417,2.39546,10.87691,5.18657a13.76286,13.76286,0,0,0-7.96662-2.73756,9.25936,9.25936,0,0,0-9.63545,9.44215c0,4.95885,4.42,8.73387,10.35062,8.73387,6.2515,0,11.64316-5.06776,11.64316-10.99569C102.20952,244.24392,95.78106,238.29715,86.9409,238.29715Z" transform="translate(-32 -220.69593)"/><path d="M480,285.25251l-5.76561-.00155.0104-21.39372c0-12.10191-1.29722-16.74853-5.94275-20.85431-4.53891-4.10589-13.29131-6.4836-24.0972-6.4836-10.69709,0-23.01562,2.1612-28.41851,4.971-4.2136,2.26891-6.267,5.07867-6.267,8.7524,0,4.971,4.32229,8.32047,10.69709,8.32047,5.94374,0,10.26613-3.2418,10.26613-7.67191,0-3.99807-4.21469-7.23976-9.40107-7.23976a13.86089,13.86089,0,0,0-4.10687.75627c3.45831-2.91747,10.26613-4.53782,18.90973-4.53782,9.72529,0,16.3166,4.43011,16.3166,10.9136,0,6.37469-7.23987,10.48058-20.6378,11.56117-9.94191.86507-17.073,2.37771-19.99044,4.21458a12.5803,12.5803,0,0,0-6.05145,10.80589c0,9.07564,7.77951,13.93889,22.25924,13.93889,8.86131,0,16.20878-1.837,20.098-4.86324,1.51373-1.18831,2.59433-2.37662,4.971-5.51071l-.03915,7.88842H480ZM449.60773,281.039c-2.26891,3.67373-7.45529,6.4824-12.10191,6.4824a10.42406,10.42406,0,0,1-10.58938-10.37276c0-5.835,4.10589-9.83311,13.39913-12.96709,7.34758-2.48553,8.42818-3.02518,11.45335-5.72613.32433,4.10578.432,6.15927.432,8.96793C452.201,273.90687,451.44471,278.01265,449.60773,281.039Z" transform="translate(-32 -220.69593)"/></svg></button>
+              <button type="button" class="seg-btn site-btn" data-site="sufinama" role="radio" aria-checked="false" title="صوفی نامہ"><svg class="site-logo site-logo--sufinama" viewBox="0 0 1751.72 635.92" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-label="صوفی نامہ"><path d="m194.33,199.47c-15.77-40.04-.1-72.53-.1-72.53L358.04,1.36l-215,125.67s-26.87,89.82,63.78,143.74C387.02,377.96,1.69,635.92,1.69,635.92c0,0,247.15-136.86,280.93-253.09,34.78-119.67-67.59-130.77-88.3-183.36Z" fill="currentColor"/><path d="m91.37,250.26c41.03,55.88,84.99,53.92,112.34,92.6,36.89,52.17-46.5,141.45-46.5,141.45,0,0,99.93-97.07,68.77-149.26-31.26-52.36-57.63-43.8-95.34-84.2-32.82-35.17-26.57-104.13-26.57-104.13L0,211.56l70.27-27.53s-1.52,35.42,21.1,66.23Z" fill="#CC1F36"/><path d="m66.75,107.45s5.25-18.17,25.79-29.89c20.54-11.72,39.85-5.27,39.85-5.27L73.97,2.38s-11.23-5.83-23.54.76c-12.78,6.83-11,20.44-11,20.44l27.32,83.87Z" fill="#CC1F36"/><path d="m517.17,202.75h-31.76v181.68c-15.85,5.57-30.85,9.43-50.99,9.43-43.28,0-59.99-15.85-59.99-61.27v-129.83h-45.5l13.58,5.33-.22,124.93c0,55.27,29.14,75.41,77.56,75.41,25.71,0,50.99-7.71,66.41-16.28v13.71h39.39l-8.54-5.72.06-197.37Z"/><path d="m676.85,87.48s-16.28,0-29.99,0c-28.71,0-52.28,15.43-52.28,60.84v54.41h-32.99v12h32.99v191.1h39.1l-7.39-6.48v-184.62h50.56v-12h-50.56v-63.84c.14-40.3,50.56-51.43,50.56-51.43Z"/><polygon points="756.14 157.45 738.16 136.76 719.01 158.76 738.16 179.16 756.14 157.45"/><polygon points="752.92 202.64 720.79 202.64 720.79 405.74 760.58 405.74 752.92 400.17 752.92 202.64"/><path d="m984.78,275.59c0-55.28-28.71-75.41-77.55-75.41-25.71,0-50.56,7.71-65.99,16.28v-13.71h-37.96l6.68,5.33v197.77h32.13v-181.67c15.43-5.14,30.85-9,50.99-9,43.28,0,59.99,15.43,59.99,60.84v129.83h38.78l-7.07-5.57v-124.68Z"/><path d="m1197.23,264.02c0-50.56-33.85-63.42-84.41-63.42-24,0-42.82,4.05-59.53,7.47,0,0,113.08-7.47,113.08,54.66v24.42h-58.27c-53.56,0-79.27,21.85-79.27,59.99s24,61.27,76.7,61.27c27.43,0,48.42-7.28,61.27-15.42v12.85h37.66l-7.24-5.57v-136.25Zm-30.85,122.11c-8.14,3.43-28.71,9.43-52.7,9.43-40.28,0-51.84-14.14-51.84-49.7s11.14-47.99,53.98-47.99h50.56v88.26Z"/><path d="m1751.72,405.85l-7.24-5.57v-136.25c0-50.56-33.85-63.42-84.41-63.42-24,0-42.82,4.05-59.53,7.47,0,0,113.08-7.47,113.08,54.66v24.42h-58.27c-53.56,0-79.27,21.85-79.27,59.99s24,61.27,76.7,61.27c27.43,0,48.42-7.28,61.27-15.42v12.85h37.66Zm-38.09-19.71c-8.14,3.43-28.71,9.43-52.7,9.43-40.28,0-51.84-14.14-51.84-49.7s11.14-47.99,53.98-47.99h50.56v88.26Z"/><path d="m1532.28,275.59c0-54.84-22.29-75.41-67.27-75.41-26.57,0-52.71,8.57-73.28,23.14-10.28-16.28-29.14-23.14-60.41-23.14-22.71,0-45.84,7.71-59.56,16.71v-14.14h-41.11l10.27,5.33v197.77h31.71v-181.67c13.29-5.14,27.42-9,44.56-9,47.99,0,53.56,15.43,53.56,60.84v129.83h31.71v-130.25c0-19.28-2.15-34.28-7.28-45.85,15.42-7.71,34.28-14.57,55.7-14.57,39.42,0,49.71,15.43,49.71,60.84v129.83h40.73l-9.03-5.57v-124.68Z"/></svg></button>
+              <button type="button" class="seg-btn site-btn site-btn--archive" data-site="archive" role="radio" aria-checked="false" title="ارکائیو"><span class="site-btn-brand" dir="ltr"><svg class="site-logo site-logo--archive-mark" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-3 -2 119 134"><path d="M112.737 122.371H0V128.152H112.737V122.371Z"/><path d="M108.512 111.253H4.44702V119.258H108.512V111.253Z"/><path d="M107.289 20.0848H3.78006V31.2029H107.289V20.0848Z"/><path d="M55.5344 0.628052L1.33417 13.3027L4.44702 16.7493H55.5344H106.622L109.735 13.3027L55.5344 0.628052Z"/><path d="M18.7099 66.3994C18.6206 60.9392 18.4792 55.4787 18.2653 50.0222C18.064 44.8811 17.7326 39.745 17.4825 34.6055C17.4609 34.1617 17.2729 34.0659 16.9048 33.9854C15.3885 33.6549 13.8641 33.4996 12.3334 33.4972C10.8027 33.4996 9.27834 33.6549 7.76199 33.9854C7.3939 34.0656 7.20585 34.1617 7.18428 34.6055C6.93417 39.745 6.60283 44.8811 6.40147 50.0222C6.18759 55.4787 6.04589 60.9392 5.95692 66.3994C5.8938 70.269 5.93295 74.1415 5.99421 78.0121C6.06187 82.3059 6.15722 86.6009 6.33115 90.8915C6.5176 95.4962 6.80579 100.097 7.05856 104.699C7.10703 105.581 7.19733 106.46 7.26631 107.317C8.96537 107.76 10.6501 108.015 12.3337 108.036C14.0173 108.015 15.7017 107.76 17.401 107.317C17.47 106.46 17.56 105.581 17.6085 104.699C17.8613 100.097 18.1495 95.4962 18.3359 90.8915C18.5098 86.6009 18.6052 82.3059 18.6728 78.0121C18.7338 74.1415 18.7733 70.269 18.7099 66.3994Z"/><path d="M46.8929 66.3994C46.8037 60.9392 46.662 55.4787 46.4481 50.0222C46.2465 44.8811 45.9151 39.745 45.6653 34.6055C45.6437 34.1617 45.4559 34.0659 45.0876 33.9854C43.5715 33.6549 42.0469 33.4996 40.5164 33.4972C38.9857 33.4996 37.4614 33.6549 35.945 33.9854C35.5769 34.0656 35.3889 34.1617 35.3673 34.6055C35.1175 39.745 34.7858 44.8811 34.5845 50.0222C34.3706 55.4787 34.2289 60.9392 34.14 66.3994C34.0768 70.269 34.116 74.1415 34.177 78.0121C34.2449 82.3059 34.34 86.6009 34.5139 90.8915C34.7006 95.4962 34.9885 100.097 35.2413 104.699C35.2898 105.581 35.3801 106.46 35.4488 107.317C37.1481 107.76 38.8328 108.015 40.5162 108.036C42.1998 108.015 43.8842 107.76 45.5835 107.317C45.6522 106.46 45.7425 105.581 45.791 104.699C46.0435 100.097 46.3317 95.4962 46.5181 90.8915C46.6921 86.6009 46.7874 82.3059 46.8553 78.0121C46.9169 74.1415 46.956 70.269 46.8929 66.3994Z"/><path d="M79.5783 66.3994C79.4891 60.9392 79.3477 55.4787 79.1335 50.0222C78.9322 44.8811 78.6008 39.745 78.351 34.6055C78.3291 34.1617 78.1414 34.0659 77.773 33.9854C76.2569 33.6549 74.7326 33.4996 73.2019 33.4972C71.6711 33.4996 70.1468 33.6549 68.6305 33.9854C68.2624 34.0656 68.0743 34.1617 68.0527 34.6055C67.8029 39.745 67.4713 44.8811 67.2702 50.0222C67.0561 55.4787 66.9146 60.9392 66.8254 66.3994C66.7623 70.269 66.8014 74.1415 66.8627 78.0121C66.9306 82.3059 67.0257 86.6009 67.1996 90.8915C67.3863 95.4962 67.6743 100.097 67.927 104.699C67.9758 105.581 68.0658 106.46 68.1345 107.317C69.8338 107.76 71.5183 108.015 73.2019 108.036C74.8855 108.015 76.5699 107.76 78.2692 107.317C78.3379 106.46 78.4282 105.581 78.4767 104.699C78.7295 100.097 79.0174 95.4962 79.2041 90.8915C79.3778 86.6009 79.4731 82.3059 79.541 78.0121C79.6023 74.1415 79.6414 70.269 79.5783 66.3994Z"/><path d="M107.094 66.3994C107.005 60.9392 106.863 55.4787 106.649 50.0222C106.448 44.8811 106.116 39.745 105.866 34.6055C105.845 34.1617 105.657 34.0659 105.288 33.9854C103.773 33.6549 102.248 33.4996 100.717 33.4972C99.1869 33.4996 97.6623 33.6549 96.1462 33.9854C95.7778 34.0656 95.5901 34.1617 95.5685 34.6055C95.3184 39.745 94.9868 44.8811 94.7857 50.0222C94.5718 55.4787 94.4301 60.9392 94.3409 66.3994C94.2777 70.269 94.3169 74.1415 94.3782 78.0121C94.4461 82.3059 94.5412 86.6009 94.7154 90.8915C94.9018 95.4962 95.19 100.097 95.4425 104.699C95.4912 105.581 95.5813 106.46 95.65 107.317C97.3496 107.76 99.034 108.015 100.717 108.036C102.401 108.015 104.086 107.76 105.785 107.317C105.854 106.46 105.944 105.581 105.992 104.699C106.245 100.097 106.533 95.4962 106.72 90.8915C106.894 86.6009 106.989 82.3059 107.057 78.0121C107.118 74.1415 107.157 70.269 107.094 66.3994Z"/></svg><svg class="site-logo site-logo--archive-word" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="118 33 367 75"><path d="M632.988 117.069L626.405 98.813H604.024L597.441 117.069H592L609.466 69.235C609.817 68.357 610.958 64.846 610.958 64.057C610.958 60.37 606.92 60.37 604.2 59.932V58H620.7L642.116 117.068H632.988V117.069ZM614.907 69.059L605.516 94.688H624.913L614.907 69.059Z" transform="translate(-467 -17)"/><path d="M688.085 117.069L672.55 89.773H667.109V117.069H657.454V69.936C657.454 61.51 657.454 61.16 649.116 59.931V58H671.673C682.293 58 695.458 60.282 695.458 73.71C695.458 82.575 690.368 86.876 682.029 88.192L698.179 117.068H688.085V117.069ZM672.989 62.125C666.67 62.125 667.109 64.495 667.109 70.024V85.647H672.111C679.747 85.647 685.803 82.838 685.803 74.237C685.803 65.548 681.327 62.125 672.989 62.125Z" transform="translate(-473 -17)"/><path d="M731.071 118.21C710.884 118.21 705.179 105.133 705.179 86.964C705.179 70.025 710.796 58 729.667 58C735.635 58 741.603 58.79 747.221 60.633L747.747 75.291H745.202C745.026 73.448 744.324 71.517 743.359 69.937C740.637 65.197 736.073 62.213 730.544 62.213C717.291 62.213 715.536 76.783 715.536 86.964C715.536 97.847 718.871 113.295 732.563 113.295C738.356 113.295 743.184 112.154 747.923 108.818V114.874C742.393 117.333 737.126 118.21 731.071 118.21Z" transform="translate(-473 -17)"/><path d="M797.226 117.034V88.333H773.354V117.034H763.699V69.551C763.699 61.915 762.295 61.739 754.923 60.95V59.019L773.354 57V84.208H797.226V57.965H806.881V117.033H797.226V117.034Z" transform="translate(-473 -17)"/><path d="M813.881 117.454V115.26C820.464 115.26 821.342 113.505 821.342 107.097V69.357C821.342 62.95 820.464 61.194 813.881 61.194V59H838.456V61.194C831.874 61.194 830.996 63.037 830.996 69.357V107.097C830.996 113.417 831.874 115.26 838.456 115.26V117.454H813.881V117.454Z" transform="translate(-473 -17)"/><path d="M880.914 117.069H873.278L856.075 69.235C853.442 61.862 853.004 61.336 845.456 59.931V58H862.482L879.685 106.097H879.86L896.625 58H902.33L880.914 117.069Z" transform="translate(-473 -17)"/><path d="M952.689 117.069H917.669V69.936C917.669 61.51 917.581 61.248 909.33 59.931V58H951.372L951.636 70.99H949.178C949.178 64.407 945.931 62.125 939.699 62.125H932.852C928.815 62.125 927.323 62.213 927.323 66.689V84.155H937.943C942.946 84.155 944.35 81.873 945.14 77.397H947.597V95.829H945.14C945.14 90.913 943.034 88.281 937.943 88.281H927.323V107.853C927.323 112.681 928.377 112.944 932.852 112.944H942.595C948.563 112.944 950.055 109.96 950.493 104.342H952.951L952.689 117.069Z" transform="translate(-475 -17)"/></svg></span></button>
+              <button type="button" class="seg-btn site-btn site-btn--scribd" data-site="scribd" role="radio" aria-checked="false" title="سکرائبڈ" aria-label="سکرائبڈ"><svg class="site-logo site-logo--scribd" viewBox="0 0 1000 243.19" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M193.25,153.33c0,25.93-21.98,47.83-56.98,47.83s-56.56-20.41-58.9-49.53h28.17c2.56,15.31,13.87,23.17,30.73,23.17s29.24-8.08,29.24-19.77c0-9.56-5.98-15.94-19.42-18.92l-24.97-5.53c-30.09-6.38-40.12-21.9-40.12-42.09,0-24.87,21.13-46.34,53.35-46.34s52.92,21.04,55.27,48.04h-28.38c-2.35-14.03-12.59-21.68-26.89-21.68s-25.39,7.44-25.39,18.28c0,8.93,5.55,14.03,18.57,16.8l24.76,5.53c30.3,6.8,40.97,23.6,40.97,44.21h0ZM732.76,119.96c9.82-6.8,15.79-18.07,15.79-31.46s-4.91-23.6-13.23-31.68c-7.47-7.44-18.35-11.69-35.64-11.69h-54.2v153.05h58.05c17.28,0,28.38-4.46,36.28-11.91,8.32-8.08,12.8-19.34,12.8-32.1,0-15.31-7.47-27.85-19.85-34.22ZM673.21,71.5h0s26.67,0,26.67,0c8.53,0,13.44,2.55,16.64,6.59,2.77,3.19,4.05,7.23,4.05,11.91,0,5.1-1.5,9.78-4.7,12.97-3.41,3.62-9.82,5.53-16.01,5.53h-26.67v-36.99ZM719.31,166.51c-3.41,3.19-8.32,5.1-15.79,5.1h-30.3v-37.84h30.3c8.32,0,13.44,2.34,16.64,6.16,2.77,3.4,4.69,7.65,4.69,12.75,0,5.53-2.13,10.42-5.55,13.82h0ZM909.29,69.79h0c-11.95-15.31-29.88-24.66-55.7-24.66h-52.5v153.05h52.5c26.89,0,45.67-10.21,57.62-27.42,9.18-12.97,14.51-29.76,14.51-49.1,0-20.62-5.98-38.47-16.43-51.86ZM889.02,153.76c-7.04,11.05-17.92,17.85-35.42,17.85h-24.76v-99.9h24.76c17.07,0,27.74,6.16,34.78,16.8,5.76,8.5,8.96,19.98,8.96,33.16s-2.98,23.6-8.32,32.1ZM297.36,68.73c17.29,0,31.75,10.63,35.8,26.57h27.46c-5.06-31.9-30.31-53.14-63.27-53.14-41.3,0-69.58,33.59-69.58,79.5s28.28,79.5,69.58,79.5c32.55,0,58.39-20.89,63.06-52.51l-27.46.21c-4.38,15.8-18.72,25.72-35.6,25.72-25.43,0-41.62-22.32-41.62-52.93s16.19-52.93,41.62-52.93ZM0,243.19h56.85v-26.58h-29.11V26.57h29.11V0H0v243.19ZM943.15,0v26.57h29.11v190.05h-29.11v26.57h56.85V0h-56.85ZM558.84,198.19h27.74V45.14h-27.74v153.05ZM403.84,45.1h54.86c18.71,0,30.83,5.1,38.91,13.82,7.65,8.08,12.12,19.14,12.12,31.89,0,14.88-7.02,27.43-18.5,34.45,3.4,1.49,6.17,3.61,8.51,6.38,3.61,4.47,5.74,10.42,5.74,21.26v45.29h-28.7v-42.95c0-5.74-1.28-8.5-3.19-10.63-2.34-2.55-5.95-4.04-12.12-4.04h-29.98v57.62h-27.64V45.1ZM476.34,108.46c3.61-4.04,5.53-9.14,5.53-15.31,0-5.32-1.49-10.84-5.32-15.1-3.61-4.04-9.57-6.59-20.41-6.59h-24.66v43.37h24.66c9.99,0,16.16-2.55,20.2-6.38Z"/></svg></button>
+              <button type="button" class="seg-btn site-btn site-btn--slideshare" data-site="slideshare" role="radio" aria-checked="false" title="سلائیڈ شئیر" aria-label="سلائیڈ شئیر"><span class="site-btn-brand" dir="ltr"><svg class="site-logo site-logo--slideshare-mark" viewBox="0 0 170 133" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M56.3703 6.10389e-06H159.329C165.086 6.10389e-06 169.749 4.6628 169.749 10.4196V78.8116C169.749 84.5684 165.086 89.2312 159.329 89.2312H134.531C128.774 89.2312 124.111 93.894 124.111 99.6509V122.105C124.111 127.862 119.448 132.525 113.691 132.525H10.4196C4.66279 132.525 0 127.862 0 122.105V53.7133C0 47.9564 4.66279 43.2936 10.4196 43.2936H35.531C41.2878 43.2936 45.9506 38.6308 45.9506 32.874V10.4196C45.9506 4.6628 50.6134 6.10389e-06 56.3703 6.10389e-06ZM114.994 89.2312C117.872 89.2312 120.204 86.8998 120.204 84.0214V48.4904C120.204 45.612 117.872 43.2806 114.994 43.2806H54.7552C51.8768 43.2806 49.5454 45.612 49.5454 48.4904V84.0214C49.5454 86.8998 51.8768 89.2312 54.7552 89.2312H114.994Z" fill="currentColor"/></svg><svg class="site-logo site-logo--slideshare-word" viewBox="226 0 846 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M381.906 0H402.25C403.689 0 404.855 1.16626 404.855 2.60491V16.5672C404.855 18.0059 403.689 19.1721 402.25 19.1721H381.906C380.467 19.1721 379.301 18.0059 379.301 16.5672V2.60491C379.301 1.16626 380.467 0 381.906 0ZM347.117 2.60492V110.5C347.117 111.933 348.289 113.105 349.721 113.105H364.244C365.677 113.105 366.849 114.277 366.849 115.71V129.92C366.849 131.353 365.677 132.525 364.244 132.525H339.315C330.68 132.525 323.685 125.531 323.685 116.895V2.60492C323.685 1.17222 324.858 6.10389e-06 326.29 6.10389e-06H344.512C345.957 6.10389e-06 347.117 1.17222 347.117 2.60492ZM399.007 33.1344H365.273C363.841 33.1344 362.668 34.3066 362.668 35.7393V49.9491C362.668 51.3818 363.841 52.554 365.273 52.554H378.181C379.613 52.554 380.785 53.7263 380.785 55.159V129.92C380.785 131.353 381.958 132.525 383.39 132.525H401.612C403.044 132.525 404.217 131.353 404.217 129.92V38.3443C404.217 35.4658 401.885 33.1344 399.007 33.1344ZM1071.91 82.0546C1071.91 73.3412 1070.7 65.826 1068.29 59.5091C1065.87 53.1922 1062.56 47.9824 1058.35 43.8797C1054.14 39.7769 1049.31 36.7552 1043.85 34.7885C1038.4 32.8218 1032.31 31.845 1026.19 31.845C1016.7 31.845 1008.17 34.0071 1001.13 38.3442C994.101 42.6814 988.63 48.7248 984.736 56.4614C980.828 64.211 978.875 73.1849 978.875 83.4092C978.875 93.6335 980.815 102.829 984.697 110.487C988.578 118.146 994.14 124.059 1001.36 128.214C1008.58 132.382 1016.78 134.452 1026.75 134.452C1034.48 134.452 1041.34 133.28 1047.33 130.923C1053.32 128.565 1058.26 125.244 1062.11 120.959C1065.71 116.96 1068.86 111.282 1070.19 105.212C1070.37 104.392 1069.76 103.61 1068.91 103.61H1050.03C1048.66 103.61 1047.87 104.079 1047.4 105.082C1046.41 107.153 1045.12 108.937 1043.52 110.448C1041.48 112.35 1039.09 113.782 1036.33 114.746C1033.56 115.723 1030.48 116.205 1027.08 116.205C1021.99 116.205 1017.94 115.111 1014.15 112.936C1010.34 110.761 1007.4 107.609 1005.28 103.493C1003.4 99.8462 1002.37 95.535 1002.15 90.5727C1002.12 89.8433 1002.72 89.2181 1003.45 89.2181H1069.29C1070.72 89.2181 1071.9 88.0459 1071.9 86.6132V82.0416L1071.91 82.0546ZM1003.57 73.4454C1002.8 73.4454 1002.19 72.7812 1002.27 72.0257C1002.63 68.6654 1003.6 65.5265 1005.17 62.609C1007.18 58.8839 1009.99 55.8623 1013.61 53.5439C1017.23 51.2385 1021.71 50.0794 1026.51 50.0794C1031 50.0794 1035.22 51.0953 1038.61 53.1271C1041.99 55.1589 1044.64 57.9332 1046.54 61.4368C1048.24 64.6017 1049.19 68.1444 1049.4 72.0908C1049.44 72.8332 1048.83 73.4454 1048.1 73.4454H1003.57ZM612.598 59.5091C615.008 65.826 616.219 73.3412 616.219 82.0546L616.206 82.0416V86.6132C616.206 88.0459 615.034 89.2181 613.601 89.2181H547.762C547.033 89.2181 546.434 89.8433 546.46 90.5727C546.681 95.535 547.71 99.8462 549.586 103.493C551.708 107.609 554.652 110.761 558.455 112.936C562.245 115.111 566.296 116.205 571.389 116.205C574.788 116.205 577.875 115.723 580.636 114.746C583.397 113.782 585.794 112.35 587.826 110.448C589.428 108.937 590.717 107.153 591.707 105.082C592.176 104.079 592.97 103.61 594.338 103.61H613.224C614.07 103.61 614.682 104.392 614.5 105.212C613.171 111.282 610.019 116.96 606.425 120.959C602.569 125.244 597.633 128.565 591.642 130.923C585.651 133.28 578.787 134.452 571.063 134.452C561.086 134.452 552.894 132.382 545.665 128.214C538.45 124.059 532.888 118.146 529.007 110.487C525.125 102.829 523.185 93.6335 523.185 83.4092C523.185 73.1849 525.138 64.211 529.046 56.4614C532.94 48.7248 538.41 42.6814 545.444 38.3442C552.477 34.0071 561.008 31.845 570.503 31.845C576.625 31.845 582.707 32.8218 588.164 34.7885C593.622 36.7552 598.454 39.7769 602.661 43.8797C606.867 47.9824 610.176 53.1922 612.598 59.5091ZM546.577 72.0257C546.499 72.7812 547.111 73.4454 547.879 73.4454H592.41C593.14 73.4454 593.752 72.8332 593.713 72.0908C593.504 68.1444 592.554 64.6017 590.847 61.4368C588.946 57.9332 586.302 55.1589 582.915 53.1271C579.529 51.0953 575.309 50.0794 570.816 50.0794C566.023 50.0794 561.542 51.2385 557.921 53.5439C554.3 55.8623 551.487 58.8839 549.481 62.609C547.905 65.5265 546.942 68.6654 546.577 72.0257ZM746.764 42.5382C745.93 43.3327 744.562 42.7466 744.562 41.6004V1.61505C744.562 1.15919 743.39 6.10389e-06 741.958 6.10389e-06H724.257C722.825 6.10389e-06 721.652 1.17222 721.652 2.60492V129.92C721.652 131.353 722.825 132.525 724.257 132.525H742.479C743.911 132.525 745.083 131.353 745.083 129.92V74.279C745.083 69.486 745.995 65.4093 747.832 62.049C749.668 58.6886 752.208 56.1098 755.464 54.3124C758.72 52.528 762.419 51.6293 766.561 51.6293C772.735 51.6293 777.528 53.4918 780.953 57.2299C784.379 60.9679 786.098 66.1778 786.098 72.8594V129.92C786.098 131.353 787.27 132.525 788.703 132.525H806.924C808.357 132.525 809.529 131.353 809.529 129.92V69.2385C809.529 61.2154 808.109 54.4166 805.296 48.8551C802.47 43.2936 798.484 39.0606 793.352 36.1692C788.221 33.2777 781.305 31.832 774.402 31.832C760.023 31.832 750.866 38.6178 746.764 42.5252V42.5382ZM490.492 6.10389e-06H508.778C510.224 6.10389e-06 511.383 1.17222 511.396 2.60492V129.933C511.396 131.366 510.224 132.538 508.791 132.538H490.961C489.528 132.538 488.356 131.366 488.356 129.933V123.069C488.356 121.819 486.78 121.285 486.024 122.275C482.482 126.963 474.406 134.283 458.451 134.283C450.637 134.283 443.655 132.29 437.482 128.266C431.308 124.241 426.437 118.419 422.855 110.787C419.273 103.154 417.489 94.0112 417.489 82.9664C417.489 71.9216 419.313 62.596 422.959 54.9767C426.606 47.3573 431.53 41.6004 437.742 37.6931C443.955 33.7857 450.884 31.832 458.516 31.832C473.703 31.832 481.948 39.1909 485.582 43.7104C486.35 44.6742 487.887 44.1272 487.887 42.8899V2.60492C487.887 1.17222 489.059 6.10389e-06 490.492 6.10389e-06ZM477.676 111.008C481.166 108.312 483.823 104.548 485.634 99.716V99.729C487.444 94.8969 488.356 89.2703 488.356 82.8362C488.356 76.402 487.457 70.8145 485.673 66.0736C483.888 61.3196 481.257 57.6337 477.78 55.0027C474.315 52.3717 470.226 51.0563 465.003 51.0563C459.78 51.0563 455.417 52.4108 451.926 55.1329C448.435 57.8551 445.805 61.6061 444.033 66.3992C442.262 71.1922 441.376 76.6235 441.376 82.8362C441.376 89.0489 442.262 94.5713 444.059 99.4295C445.844 104.275 448.501 108.091 452.017 110.878C455.534 113.652 460.027 115.046 464.99 115.046C469.952 115.046 474.185 113.704 477.676 111.008ZM944.737 42.3427V35.7263C944.737 34.2936 943.564 33.1213 942.132 33.1213H924.627C923.194 33.1213 922.022 34.2936 922.022 35.7263V129.92C922.022 131.353 923.194 132.525 924.627 132.525H942.848C944.281 132.525 945.453 131.353 945.453 129.92V74.0836C945.453 69.8506 946.43 66.1256 948.371 62.8824C950.311 59.6524 952.981 57.1126 956.368 55.2761C959.754 53.4396 963.583 52.5279 967.855 52.5279C969.835 52.5279 971.906 52.6712 974.042 52.9447C974.654 53.0229 975.214 53.101 975.722 53.1922C977.298 53.4527 978.731 52.2284 978.731 50.6263V34.5931C978.731 33.2646 977.741 32.1445 976.412 32.0012C975.878 31.9491 975.305 31.897 974.693 31.858C973.078 31.7538 970.46 31.7017 969.171 31.7017C963.479 31.7017 957.904 33.2646 953.476 36.3905C951.001 38.1358 948.865 40.4021 947.146 43.033C946.443 44.1271 944.763 43.6322 944.763 42.3297L944.737 42.3427ZM893.015 39.0606C896.936 41.6264 900.101 45.104 902.497 49.5063L902.471 49.5323C904.868 53.9346 906.066 59.431 906.066 66.0344V129.959C906.066 131.392 904.894 132.564 903.461 132.564H886.151C884.719 132.564 883.547 131.392 883.547 129.959V125.153C883.547 123.916 881.984 123.382 881.215 124.358C880.564 125.179 879.848 126.013 879.17 126.638C876.604 129.034 873.335 130.949 869.48 132.395C865.612 133.827 859.347 134.557 853.577 134.557C847.286 134.557 841.62 133.423 836.593 131.157C831.566 128.891 827.606 125.531 824.689 121.089C821.784 116.648 820.325 111.165 820.325 104.652C820.325 99.0517 821.354 94.4149 823.425 90.742C825.496 87.0691 828.322 84.1386 831.904 81.9374C835.486 79.7363 839.537 78.0691 844.043 76.923C848.55 75.7898 853.225 74.9563 858.057 74.4353C863.879 73.8231 868.607 73.2761 872.228 72.7812C875.862 72.2862 878.493 71.5047 880.16 70.4498C881.814 69.3948 882.648 67.7406 882.648 65.5004V65.1097C882.648 60.2385 881.202 56.4614 878.311 53.7913C875.419 51.1213 871.251 49.7798 865.82 49.7798C860.076 49.7798 855.531 50.8608 852.196 53.3746C849.274 55.5839 847.674 59.0066 846.476 61.5679L846.329 61.882C846.265 62.0188 846.202 62.1527 846.14 62.2834C845.723 63.1821 844.812 63.7551 843.809 63.7551H826.799C825.079 63.7551 823.803 62.088 824.298 60.4339C826.03 54.677 827.854 49.1286 832.399 44.1141C836.215 39.8941 840.93 36.9636 846.674 34.9188C852.418 32.8739 858.761 31.845 865.703 31.845C870.496 31.845 875.263 32.405 880.004 33.5251C884.758 34.6453 889.095 36.4947 893.015 39.0606ZM879.913 107.036C881.788 103.936 882.726 100.549 882.726 96.8766H882.739V87.3817C882.739 86.4569 881.801 85.8187 880.942 86.1834C880.395 86.4179 879.743 86.6393 879.014 86.8607C877.269 87.3687 875.315 87.8245 873.153 88.2152C870.991 88.593 868.855 88.9446 866.745 89.2442C865.357 89.4497 864.088 89.6271 862.941 89.7875L862.251 89.884C861.905 89.9326 861.57 89.9797 861.249 90.0257C857.745 90.5076 854.619 91.276 851.858 92.3571C849.097 93.4381 846.909 94.9359 845.32 96.8505C843.717 98.7782 842.923 101.24 842.923 104.261C842.923 108.573 844.499 111.829 847.651 114.03C850.803 116.231 854.984 117.325 859.686 117.325C864.387 117.325 868.464 116.387 871.916 114.512C875.367 112.636 878.037 110.136 879.913 107.036ZM306.414 62.0358H289.86C288.766 62.0358 287.802 61.3455 287.412 60.3166C286.773 58.6495 285.718 57.1126 284.468 55.8101C282.827 54.0909 281.251 52.7754 278.75 51.6032C276.25 50.444 273.189 49.8579 269.555 49.8579C264.684 49.8579 259.435 50.9129 256.14 53.0229C252.845 55.1328 251.216 57.334 251.256 60.6943C251.216 63.5858 252.284 65.9302 254.46 67.7536C256.635 69.564 261.402 71.0488 266.455 72.221L283.413 75.8419C292.817 77.8737 299.811 81.0777 304.409 85.48C309.006 89.8823 311.325 95.6392 311.364 102.764C311.325 109.015 309.501 114.525 305.894 119.292C302.286 124.059 297.297 127.784 290.915 130.454C284.533 133.124 277.2 134.465 268.917 134.465C256.752 134.465 246.957 131.913 239.533 126.794C232.865 122.196 228.111 115.489 226.47 106.658C226.17 105.069 227.434 103.61 229.049 103.61H247.296C248.403 103.61 249.38 104.314 249.745 105.342C250.943 108.768 252.74 110.5 255.71 112.649C259.005 115.033 263.46 116.075 268.852 116.075C274.244 116.075 279.962 114.929 283.348 112.649C286.734 110.357 288.428 108.234 288.428 104.874C288.428 102.021 287.334 99.6768 285.158 97.8143C282.983 95.9648 278.529 94.5321 273.957 93.5422L256.999 89.9865C247.465 88.0068 241.109 84.0213 236.538 79.2934C231.966 74.5655 229.7 69.2124 229.739 61.9707C229.7 55.8492 231.367 50.5221 234.753 46.0156C238.14 41.5091 242.868 38.0186 248.924 35.5309C254.981 33.0562 261.284 31.8059 269.229 31.8059C280.873 31.8059 290.056 34.2805 296.763 39.2429C302.794 43.7103 307.222 50.0142 308.967 58.923C309.28 60.525 308.03 61.9968 306.401 61.9968L306.414 62.0358ZM689.494 62.0358H706.048L706.035 61.9968C707.663 61.9968 708.913 60.525 708.601 58.923C706.855 50.0142 702.427 43.7103 696.397 39.2429C689.689 34.2805 680.507 31.8059 668.863 31.8059C660.918 31.8059 654.614 33.0562 648.557 35.5309C642.501 38.0186 637.773 41.5091 634.387 46.0156C631 50.5221 629.333 55.8492 629.372 61.9707C629.333 69.2124 631.6 74.5655 636.171 79.2934C640.743 84.0213 647.099 88.0068 656.633 89.9865L673.591 93.5422C678.162 94.5321 682.617 95.9648 684.792 97.8143C686.967 99.6768 688.061 102.021 688.061 104.874C688.061 108.234 686.368 110.357 682.981 112.649C679.595 114.929 673.877 116.075 668.485 116.075C663.093 116.075 658.638 115.033 655.343 112.649C652.374 110.5 650.576 108.768 649.378 105.342C649.013 104.314 648.037 103.61 646.929 103.61H628.682C627.067 103.61 625.804 105.069 626.103 106.658C627.744 115.489 632.498 122.196 639.167 126.794C646.591 131.913 656.385 134.465 668.55 134.465C676.834 134.465 684.167 133.124 690.549 130.454C696.931 127.784 701.919 124.059 705.527 119.292C709.135 114.525 710.958 109.015 710.997 102.764C710.958 95.6392 708.64 89.8823 704.042 85.48C699.444 81.0777 692.45 77.8737 683.047 75.8419L666.089 72.221C661.035 71.0488 656.268 69.564 654.093 67.7536C651.918 65.9302 650.85 63.5858 650.889 60.6943C650.85 57.334 652.478 55.1328 655.773 53.0229C659.068 50.9129 664.317 49.8579 669.188 49.8579C672.822 49.8579 675.883 50.444 678.384 51.6032C680.884 52.7754 682.46 54.0909 684.102 55.8101C685.352 57.1126 686.407 58.6495 687.045 60.3166C687.436 61.3455 688.4 62.0358 689.494 62.0358Z" fill="currentColor"/></svg></span></button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div id="search-status" class="status" hidden>
+        <div class="status-row">
+          <span id="search-status-icon" class="status-icon spin"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--accent)" stroke-opacity="0.25" stroke-width="2.2"/><path d="M21 12A9 9 0 0 0 12 3" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <span id="search-status-text" class="status-text">تلاش جاری ہے…</span>
+          <span id="search-status-percent" class="status-percent">0%</span>
+        </div>
+        <div class="progress-track"><div id="search-progress-fill" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div id="search-error" class="error" hidden>
+        <span class="error-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--accent)" stroke-width="1.6"/><path d="M12 11V16.3" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1" fill="var(--accent)"/></svg></span>
+        <p id="search-error-text" class="error-text"></p>
+      </div>
+      <p id="search-empty" class="empty-note" hidden>کوئی نتیجہ نہیں ملا۔ کوئی اور لفظ آزمائیں۔</p>
+      <p id="search-result-count" class="search-result-count" hidden></p>
+      <ul id="search-results-list" class="search-results-grid"></ul>
+      <div id="search-loadmore-wrap" class="search-loadmore-wrap" hidden>
+        <button id="search-loadmore-btn" type="button" class="btn-secondary">مزید نتائج دیکھیں</button>
+        <div id="search-loadmore-status" class="status search-loadmore-status" hidden>
+          <div class="status-row">
+            <span class="status-icon spin"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--accent)" stroke-opacity="0.25" stroke-width="2.2"/><path d="M21 12A9 9 0 0 0 12 3" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+            <span id="search-loadmore-status-text" class="status-text">مزید نتائج لوڈ ہو رہے ہیں…</span>
+            <span id="search-loadmore-status-percent" class="status-percent">0%</span>
+          </div>
+          <div class="progress-track"><div id="search-loadmore-progress-fill" class="progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="view-history" class="view">
+      <div class="page-header">
+        <h1>ہسٹری</h1>
+        <p>پہلے ڈاؤن لوڈ کی گئی کتابیں</p>
+      </div>
+      <div class="queue-toolbar history-bar">
+        <label class="field history-search-field" for="history-search-input">
+          <span class="field-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="var(--accent)" stroke-width="1.6"/><path d="M16 16L20 20" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <input id="history-search-input" type="text" maxlength="100" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="عنوان سے تلاش کریں…" dir="rtl" spellcheck="false" />
+        </label>
+        <div id="history-site-filters" class="history-site-filters" role="group" aria-label="سائٹ کے مطابق چھانٹی">
+          <button type="button" class="site-filter site-filter--rekhta" data-site="rekhta" aria-pressed="true" title="ریختہ"></button>
+          <button type="button" class="site-filter site-filter--sufinama" data-site="sufinama" aria-pressed="true" title="صوفی نامہ"></button>
+          <button type="button" class="site-filter site-filter--archive" data-site="archive" aria-pressed="true" title="ارکائیو"></button>
+          <button type="button" class="site-filter site-filter--scribd" data-site="scribd" aria-pressed="true" title="سکرائبڈ"></button>
+          <button type="button" class="site-filter site-filter--slideshare" data-site="slideshare" aria-pressed="true" title="سلائیڈ شئیر"></button>
+        </div>
+        <label class="history-sort-field" for="history-sort">
+          <select id="history-sort" class="history-sort" aria-label="ہسٹری کی ترتیب">
+            <option value="newest">نئی پہلے</option>
+            <option value="oldest">پرانی پہلے</option>
+            <option value="name">نام کے مطابق</option>
+            <option value="size">بڑی فائل پہلے</option>
+            <option value="pages">طویل کتاب پہلے</option>
+          </select>
+        </label>
+        <button id="history-clear-btn" class="link-btn danger-link" title="ہسٹری صاف کریں" data-tip="ہسٹری صاف کریں" data-tip-when="hidden:.hc-text" aria-label="ہسٹری صاف کریں"><span class="hc-text">ہسٹری صاف کریں</span><span class="hc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 7H19.5M9.5 7V5C9.5 4.4 9.9 4 10.5 4H13.5C14.1 4 14.5 4.4 14.5 5V7M6.5 7L7.3 19C7.3 19.6 7.8 20 8.4 20H15.6C16.2 20 16.7 19.6 16.7 19L17.5 7M10 11V16M14 11V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+      <div class="panel-card">
+        <p id="history-search-count" class="search-result-count" hidden></p>
+        <ul id="history-list" class="history-list"></ul>
+        <div id="history-more-wrap" class="history-more-wrap" hidden>
+          <button id="history-more-btn" type="button" class="btn-secondary"></button>
+        </div>
+        <p id="history-empty" class="empty-note">کسی کتاب کا ریکارڈ موجود نہیں۔</p>
+        <p id="history-search-empty" class="empty-note" hidden>اس عنوان سے کوئی کتاب نہیں ملی۔</p>
+      </div>
+    </section>
+    
+    <section id="view-settings" class="view">
+      <div class="page-header">
+        <h1>ترتیبات</h1>
+      </div>
+      
+      <div id="settings-sticky" class="settings-sticky">
+        <label class="field settings-search-field" for="settings-search-input">
+          <span class="field-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="var(--accent)" stroke-width="1.6"/><path d="M15 15L20 20" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <input id="settings-search-input" type="text" maxlength="100" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="ترتیبات میں تلاش کریں…" dir="rtl" spellcheck="false" />
+          <button id="settings-search-clear" type="button" class="field-clear" aria-label="تلاش صاف کریں" title="تلاش صاف کریں" hidden><svg viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </label>
+        <div id="settings-lang-switch" class="lang-switch" role="group" title="زبان / Language" aria-label="زبان / Language">
+          <span class="lang-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12H20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 3.5C14.4 6 15.4 9 15.4 12S14.4 18 12 20.5C9.6 18 8.6 15 8.6 12S9.6 6 12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <button type="button" class="lang-btn is-active" data-lang="ur" aria-pressed="true">اردو</button>
+          <button type="button" class="lang-btn" data-lang="en" lang="en" dir="ltr" aria-pressed="false">English</button>
+        </div>
+      </div>
+      <p id="settings-search-empty" class="empty-note" hidden>اس لفظ سے کوئی ترتیب نہیں ملی۔</p>
+      <div class="settings-layout" id="settings-layout">
+<nav id="settings-nav" class="settings-nav" aria-label="ترتیبات کے حصے">
+<button type="button" class="settings-nav-item is-current" data-sec="sec-look"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3.5V5.5M12 18.5V20.5M3.5 12H5.5M18.5 12H20.5M6 6L7.4 7.4M16.6 16.6L18 18M18 6L16.6 7.4M7.4 16.6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="settings-nav-label">ظاہری شکل</span></button>
+<button type="button" class="settings-nav-item" data-sec="sec-download"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4V14.5M12 14.5L8 10.5M12 14.5L16 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19H19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="settings-nav-label">ڈاؤن لوڈ</span></button>
+<button type="button" class="settings-nav-item" data-sec="sec-space"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5C4 6.7 4.7 6 5.5 6H9.5L11.5 8H18.5C19.3 8 20 8.7 20 9.5V17.5C20 18.3 19.3 19 18.5 19H5.5C4.7 19 4 18.3 4 17.5V7.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="settings-nav-label">جگہ اور ہسٹری</span></button>
+<button type="button" class="settings-nav-item" data-sec="sec-help"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 9.6C9.8 8.4 10.8 7.7 12 7.7C13.3 7.7 14.4 8.5 14.4 9.7C14.4 11.3 12 11.5 12 13.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16.3V16.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="settings-nav-label">مدد اور اپ ڈیٹ</span></button>
+<button type="button" class="settings-nav-item" data-sec="sec-account"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19.5C5.6 15.9 8.4 14 12 14C15.6 14 18.4 15.9 19 19.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="settings-nav-label">اکاؤنٹ اور معلومات</span></button>
+<button id="settings-adv-toggle" type="button" class="settings-nav-item settings-nav-adv" aria-expanded="false" aria-controls="settings-nav-sub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h4"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M17 16h4"/><path d="M19 12V3"/><path d="M19 21v-5"/><path d="M3 14h4"/><path d="M5 10V3"/><path d="M5 21v-7"/></svg><span class="settings-nav-label">ایڈوانس</span><span class="settings-adv-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+<div id="settings-nav-sub" class="settings-nav-sub">
+<button type="button" class="settings-nav-item" data-sec="sec-look-adv"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3.5V5.5M12 18.5V20.5M3.5 12H5.5M18.5 12H20.5M6 6L7.4 7.4M16.6 16.6L18 18M18 6L16.6 7.4M7.4 16.6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="settings-nav-label">ظاہری شکل</span></button>
+<button type="button" class="settings-nav-item" data-sec="sec-download-adv"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4V14.5M12 14.5L8 10.5M12 14.5L16 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19H19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="settings-nav-label">ڈاؤن لوڈ</span></button>
+<button type="button" class="settings-nav-item" data-sec="sec-space-adv"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5C4 6.7 4.7 6 5.5 6H9.5L11.5 8H18.5C19.3 8 20 8.7 20 9.5V17.5C20 18.3 19.3 19 18.5 19H5.5C4.7 19 4 18.3 4 17.5V7.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="settings-nav-label">جگہ اور ہسٹری</span></button>
+</div>
+</nav>
+<div class="panel-card settings-card" id="settings-card">
+        <div class="settings-section" role="group" aria-labelledby="sec-look">
+          <h2 id="sec-look" class="settings-section-title">ظاہری شکل</h2>
+        <div class="setting-row setting-row--theme">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5C7.3 3.5 3.5 7.3 3.5 12S7.3 20.5 12 20.5C13 20.5 13.8 19.9 13.8 18.9C13.8 18.4 13.6 18 13.3 17.7C13 17.4 12.8 17 12.8 16.5C12.8 15.5 13.6 14.7 14.6 14.7H16.5C18.7 14.7 20.5 12.9 20.5 10.7C20.5 6.7 16.7 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7.3" cy="10.5" r="1.3" fill="currentColor"/><circle cx="10.3" cy="7.3" r="1.3" fill="currentColor"/><circle cx="14.3" cy="7.6" r="1.3" fill="currentColor"/><circle cx="17" cy="10.8" r="1.3" fill="currentColor"/></svg></span>
+            <div class="setting-label">
+              <strong>تھیم</strong>
+              <span>ایپ کا رنگ کیسا ہو</span>
+            </div>
+          </div>
+          <div class="theme-groups">
+            <div class="segmented" id="theme-segmented-brown">
+              <span class="seg-highlight" data-group="brown"></span>
+              <button data-theme="system" class="seg-btn" title="سسٹم کے مطابق" aria-label="سسٹم کے مطابق">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg>
+              </button>
+              <button data-theme="brown-light" class="seg-btn" title="ہلکا" aria-label="ہلکا">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5V5"/><path d="M12 19V21.5"/><path d="M4.2 4.2L6 6"/><path d="M18 18L19.8 19.8"/><path d="M2.5 12H5"/><path d="M19 12H21.5"/><path d="M4.2 19.8L6 18"/><path d="M18 6L19.8 4.2"/></g></svg>
+              </button>
+              <button data-theme="brown-dark" class="seg-btn" title="گہرا" aria-label="گہرا">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M20 14.5C18.7 15.7 17 16.4 15.1 16.4C10.9 16.4 7.5 13 7.5 8.8C7.5 6.9 8.2 5.2 9.4 3.9C5.6 4.8 2.8 8.2 2.8 12.3C2.8 17.1 6.7 21 11.5 21C15.6 21 19 18.2 19.9 14.4C19.9 14.4 19.97 14.44 20 14.5Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <div class="segmented segmented--pair" id="theme-segmented-green">
+              <span class="seg-highlight" data-group="green"></span>
+              <button data-theme="green-light" class="seg-btn seg-swatch" title="سبز ہلکا" aria-label="سبز ہلکا">
+                <svg viewBox="0 0 24 24" class="green-icon"><defs><clipPath id="clipGreenLight"><circle cx="12" cy="12" r="9"/></clipPath></defs><g clip-path="url(#clipGreenLight)"><rect x="3" y="3" width="9" height="18" fill="#f2f5ef"/><rect x="12" y="3" width="9" height="18" fill="#3f8a5c"/></g><circle cx="12" cy="12" r="9" fill="none" stroke="#c9a227" stroke-width="1.4"/></svg>
+              </button>
+              <button data-theme="green-dark" class="seg-btn seg-swatch" title="سبز گہرا" aria-label="سبز گہرا">
+                <svg viewBox="0 0 24 24" class="green-icon"><defs><clipPath id="clipGreenDark"><circle cx="12" cy="12" r="9"/></clipPath></defs><g clip-path="url(#clipGreenDark)"><rect x="3" y="3" width="9" height="18" fill="#161717"/><rect x="12" y="3" width="9" height="18" fill="#21c063"/></g><circle cx="12" cy="12" r="9" fill="none" stroke="#c9a227" stroke-width="1.4"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18L10 6L15 18M7 14H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 18V11M14.5 13.5H19.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <div class="setting-label">
+              <strong>تحریر کا سائز</strong>
+              <span>لفظوں اور چیزوں کا حجم تبدیل کریں</span>
+            </div>
+          </div>
+          <div class="segmented" id="text-size-segmented">
+            <span class="seg-highlight" data-group="text-size"></span>
+            <button data-size="normal" class="seg-btn site-text-btn is-active">عمومی</button>
+            <button data-size="large" class="seg-btn site-text-btn">بڑا</button>
+            <button data-size="xlarge" class="seg-btn site-text-btn">زیادہ بڑا</button>
+          </div>
+        </div>
+        </div>
+        <div class="settings-section" role="group" aria-labelledby="sec-download">
+          <h2 id="sec-download" class="settings-section-title">ڈاؤن لوڈ</h2>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.3" stroke="currentColor" stroke-width="1.5"/><path d="M3.9 12H20.1M12 3.7C14.3 6 15.4 8.8 15.4 12C15.4 15.2 14.3 18 12 20.3C9.7 18 8.6 15.2 8.6 12C8.6 8.8 9.7 6 12 3.7Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+            <div class="setting-label">
+              <strong>تلاشِ کتاب کی ترجیحی ویب سائٹ</strong>
+              <span>"تلاش کتاب" ٹیب کھلنے پر ابتدا میں یہی ویب سائٹ فعال ہوگی</span>
+            </div>
+          </div>
+          <div class="segmented" id="default-site-segmented">
+            <span class="seg-highlight" data-group="default-site"></span>            <button data-site="rekhta" class="seg-btn site-text-btn is-active">ریختہ</button>
+            <button data-site="sufinama" class="seg-btn site-text-btn">صوفی نامہ</button>
+            <button data-site="archive" class="seg-btn site-text-btn">ارکائیو</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5.5" width="16" height="3" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="4" y="10.5" width="16" height="3" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="4" y="15.5" width="10" height="3" rx="1" stroke="currentColor" stroke-width="1.4"/><path d="M17 15.5L19.5 17L17 18.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="setting-label">
+              <strong>نیا لنک کس قطار میں جائے؟</strong>
+              <span>"ڈاؤن لوڈ قطار" میں نیا لنک شامل کرنے پر وہ ڈیفالٹ طور پر یہاں جائے گا</span>
+            </div>
+          </div>
+          <div class="segmented" id="queue-target-segmented">
+            <span class="seg-highlight" data-group="queue-target"></span>
+            <button data-target="primary" class="seg-btn">حالیہ قطار</button>
+            <button data-target="secondary" class="seg-btn">ثانوی قطار</button>
+          </div>
+        </div>
+        </div>
+        <div class="settings-section" role="group" aria-labelledby="sec-space">
+          <h2 id="sec-space" class="settings-section-title">جگہ اور ہسٹری</h2>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8V18C4 18.8 4.7 19.5 5.5 19.5H18.5C19.3 19.5 20 18.8 20 18V8.5C20 7.7 19.3 7 18.5 7H12L10 4.5H5.5C4.7 4.5 4 5.2 4 6V8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 10.5V15.5M12 15.5L9.5 13M12 15.5L14.5 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="setting-label">
+              <strong>PDF کتابیں محفوظ ہونے کی جگہ</strong>
+              <span id="download-dir-value" class="setting-value"></span>
+            </div>
+          </div>
+          <button id="change-dir-btn" class="btn-secondary">تبدیل کریں</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="setting-label">
+              <strong>ڈاؤن لوڈ ہسٹری محفوظ رکھیں</strong>
+              <span>بند کرنے پر نئی کتابیں ہسٹری میں شامل نہیں ہوں گی</span>
+            </div>
+          </div>
+          <button id="save-history-toggle" class="switch" role="switch" aria-checked="true"><span class="switch-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6.3H14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7.3 6.3V5.1C7.3 4.6 7.7 4.2 8.2 4.2H10.8C11.3 4.2 11.7 4.6 11.7 5.1V6.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 6.3L6.15 15.7C6.2 16.4 6.75 17 7.5 17H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.4 6.3L13.1 11.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="16.3" cy="15.8" r="5" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/><path d="M16.3 13V15.8L18.3 17.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="setting-label">
+              <strong>ہسٹری صاف کریں</strong>
+              <span>محفوظ شدہ فہرست اور تھمب نیل ہمیشہ کے لیے حذف ہوں گے</span>
+            </div>
+          </div>
+          <button id="settings-clear-history-btn" class="btn-secondary danger">صاف کریں</button>
+        </div>
+        </div>
+        <div class="settings-section" role="group" aria-labelledby="sec-help">
+          <h2 id="sec-help" class="settings-section-title">مدد اور اپ ڈیٹ</h2>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 14.5L19 5M19 5H14M19 5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="setting-label">
+              <strong>شارٹ کٹ بنائیں</strong>
+              <span>ڈیسک ٹاپ اور اسٹارٹ مینیو میں ایپ کا شارٹ کٹ (پہلی بار کھلنے پر خودکار بنتا ہے؛ فولڈر منتقل کیا ہو تو یہاں سے دوبارہ بنائیں)</span>
+            </div>
+          </div>
+          <button id="create-shortcuts-btn" class="btn-secondary">بنائیں</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 11.5L12 15.5L16 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17.5V18.5C5 19.3 5.7 20 6.5 20H17.5C18.3 20 19 19.3 19 18.5V17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <div class="setting-label">
+              <strong>ایپ اپ ڈیٹ لگائیں</strong>
+              <span id="update-status-label">آن لائن چیک کریں، یا موصول شدہ اپ ڈیٹ فائل (.zip) منتخب کریں -- ایپ خود بند ہو کر نئی فائلیں لگا کر دوبارہ کھل جائے گی۔</span>
+            </div>
+          </div>
+          <div class="setting-actions">
+            <span id="check-update-wrap" class="check-update-wrap"><button id="check-update-btn" class="btn-secondary" hidden>آن لائن چیک کریں</button></span>
+            <button id="install-update-btn" class="btn-secondary">فائل منتخب کریں</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 18v-2"/><path d="M12 18v-4"/><path d="M16 18v-6"/></svg></span>
+            <div class="setting-label">
+              <strong>مسئلے کی رپورٹ</strong>
+              <span>کوئی خرابی آئے تو رپورٹ بنا کر بھیج دیں۔ اس میں صرف لاگ اور سسٹم کی سادہ معلومات ہوتی ہیں؛ آپ کی کتابیں، ہسٹری اور فولڈروں کے نام شامل نہیں ہوتے</span>
+            </div>
+          </div>
+          <div class="setting-actions">
+            <button id="open-logs-btn" class="btn-secondary">لاگ فولڈر</button>
+            <button id="make-report-btn" class="btn-secondary">رپورٹ بنائیں</button>
+          </div>
+        </div>
+        <div class="setting-row" id="detail-log-row" hidden>
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13.5" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M12 13.5V9.5M9.5 3.5H14.5M12 3.5V6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <div class="setting-label">
+              <strong>تفصیلی لاگ (صرف مالک کے لیے)</strong>
+              <span>ہر کلک، ہر مرحلے کا وقت، رام اور پروسیسر کا استعمال لکھتی رہتی ہے۔ کتاب کا نام، لنک اور تلاش کا لفظ نہیں لکھا جاتا۔ ٹیسٹ ختم ہوتے ہی بند کر دیں۔ مسئلہ نظر آئے تو Ctrl+Shift+M دبا کر نشان لگائیں۔ <span id="detail-log-size"></span></span>
+            </div>
+          </div>
+          <button id="detail-log-folder-btn" class="btn-secondary">فولڈر کھولیں</button>
+          <button id="detail-log-toggle" class="switch" role="switch" aria-checked="false"><span class="switch-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12C4.5 7.9 7.9 4.5 12 4.5C14.8 4.5 17.2 6 18.5 8.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M18.5 4.5V8.3H14.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 12C19.5 16.1 16.1 19.5 12 19.5C9.2 19.5 6.8 18 5.5 15.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5.5 19.5V15.7H9.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="setting-label">
+              <strong>ڈیفالٹ ترتیبات بحال کریں</strong>
+              <span>تھیم، لوکیشنز اور دیگر تمام ترتیبات اپنی اصل حالت میں واپس آ جائیں گی</span>
+            </div>
+          </div>
+          <button id="reset-settings-btn" class="btn-secondary danger">بحال کریں</button>
+        </div>
+        </div>
+        <div class="settings-section settings-section--account" role="group" aria-labelledby="sec-account">
+          <h2 id="sec-account" class="settings-section-title">اکاؤنٹ اور معلومات</h2>
+        <div class="setting-row" id="account-row" hidden>
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 20H16M12 16V20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <div class="setting-label">
+              <strong id="account-title">اس کمپیوٹر کی حالت</strong>
+              <div class="account-grid" id="account-grid">
+                <div class="account-cell"><span class="account-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.500 2 5.500 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="9.5" r="2.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.500 14.200c2.500 0 4 1.600 4 4.300" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="account-key">گروپ</span><span class="account-val account-chip" id="account-group" data-tip-when="overflow">—</span></div>
+                <div class="account-cell"><span class="account-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg></span><span class="account-key">حالت</span><span class="account-val account-chip" id="account-status">…</span></div>
+                <div class="account-cell"><span class="account-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></span><span class="account-key">آج کی کتابیں</span><span class="account-val" id="account-books">—</span></div>
+                
+                <div class="account-cell"><span class="account-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4L10.500 13.500M20 4l-6 16-3.500-6.500L4 10l16-6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="account-key">درخواست</span><span class="account-val account-small" id="account-request">—</span></div>
+                <div class="account-cell"><span class="account-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.500 12a7.500 7.500 0 0 1 15 0M8 12a4 4 0 0 1 8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16.500" r="1.200" fill="currentColor"/></svg></span><span class="account-key">سرور سے رابطہ</span><span class="account-val account-small" id="account-contact">—</span></div>
+              </div>
+              <div class="account-msg-row" id="account-msg-row" hidden><span class="account-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.500h14a1.500 1.500 0 0 1 1.500 1.500v8a1.500 1.500 0 0 1-1.500 1.500H11l-4 3.500v-3.500H5A1.500 1.500 0 0 1 3.500 15V7A1.500 1.500 0 0 1 5 5.500z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="account-sub" hidden></span></div>
+            </div>
+          </div>
+          <div class="setting-actions">
+            <button id="request-btn" class="btn-secondary">اپ گریڈ کی درخواست</button>
+            <button id="code-btn" class="btn-secondary">دعوتی کوڈ</button>
+          </div>
+        </div>
+        <div class="setting-row" id="about-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 11V16M12 8V8.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div class="setting-label">
+              <strong>کتاب ڈاؤن لوڈر</strong>
+              <span id="about-build">ورژن کی معلومات…</span>
+            </div>
+          </div>
+          <div class="setting-actions"><button id="show-shortcuts-btn" class="btn-secondary">کی بورڈ شارٹ کٹس</button><button id="show-guide-btn" class="btn-secondary">رہنمائی دوبارہ دیکھیں</button></div>
+        </div>
+        </div>
+        <div id="settings-adv" class="settings-adv">
+        <div class="settings-section" role="group" aria-labelledby="sec-look-adv">
+          <h2 id="sec-look-adv" class="settings-section-title">ایڈوانس: ظاہری شکل</h2>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21h1"/><path d="M21 14v1"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2"/><path d="M3 9v1"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 21h1"/></svg></span>
+            <div class="setting-label">
+              <strong>تلاش کردہ کتاب پر رنگین لکیریں</strong>
+              <span>ماؤس لے جانے پر کارڈ کے گرد رنگین بارڈر گھومتا ہے؛ بند کریں تو سادہ آؤٹ لائن آئے گی</span>
+            </div>
+          </div>
+          <button id="card-anim-toggle" class="switch" role="switch" aria-checked="true"><span class="switch-knob"></span></button>
+        </div>
+        </div>
+        <div class="settings-section" role="group" aria-labelledby="sec-download-adv">
+          <h2 id="sec-download-adv" class="settings-section-title">ایڈوانس: ڈاؤن لوڈ</h2>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 14 4-4 4 4"/></svg></span>
+            <div class="setting-label">
+              <strong>اوپر جانے کا گول بٹن کس طرف ہو؟</strong>
+              <span>لمبے صفحے پر نیچے آنے پر یہ بٹن اسکرین کے اسی کونے میں نظر آئے گا</span>
+            </div>
+          </div>
+          <div class="segmented" id="scroll-side-segmented">
+            <span class="seg-highlight" data-group="scroll-side"></span>
+            <button data-side="right" class="seg-btn">دائیں</button>
+            <button data-side="left" class="seg-btn">بائیں</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 170 133" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M56.3703 6.10389e-06H159.329C165.086 6.10389e-06 169.749 4.6628 169.749 10.4196V78.8116C169.749 84.5684 165.086 89.2312 159.329 89.2312H134.531C128.774 89.2312 124.111 93.894 124.111 99.6509V122.105C124.111 127.862 119.448 132.525 113.691 132.525H10.4196C4.66279 132.525 0 127.862 0 122.105V53.7133C0 47.9564 4.66279 43.2936 10.4196 43.2936H35.531C41.2878 43.2936 45.9506 38.6308 45.9506 32.874V10.4196C45.9506 4.6628 50.6134 6.10389e-06 56.3703 6.10389e-06ZM114.994 89.2312C117.872 89.2312 120.204 86.8998 120.204 84.0214V48.4904C120.204 45.612 117.872 43.2806 114.994 43.2806H54.7552C51.8768 43.2806 49.5454 45.612 49.5454 48.4904V84.0214C49.5454 86.8998 51.8768 89.2312 54.7552 89.2312H114.994Z" fill="currentColor"/></svg></span>
+            <div class="setting-label">
+              <strong>سلائیڈ شئیر PDF کوالٹی</strong>
+              <span>سلائیڈ شئیر کتاب کی کوالٹی منتخب کریں</span>
+            </div>
+          </div>
+          <select id="slideshare-quality-select" class="settings-select" aria-label="سلائیڈ شئیر PDF کوالٹی">
+            <option value="bw3072t170">بلیک اینڈ وائٹ</option>
+            <option value="jpg1024">تصویری صفحات، نارمل کوالٹی</option>
+            <option value="jpx20">تصویری صفحات، اعلیٰ کوالٹی</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+            <div class="setting-label">
+              <strong>ڈاؤن لوڈ کے دوران کمپیوٹر سونے نہ پائے</strong>
+              <span>رات بھر کی قطار بیچ میں نہیں رکے گی؛ ختم ہوتے ہی عام حالت بحال</span>
+            </div>
+          </div>
+          <button id="keep-awake-toggle" class="switch" role="switch" aria-checked="true"><span class="switch-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v4"/><path d="M18 10h-2.315a1 1 0 00-.932.64l-.787 2.034a.5.5 0 01-.932 0l-2.068-5.348a.5.5 0 00-.932 0l-.787 2.035a1 1 0 01-.932.639H6"/><path d="M8 21h8"/><rect x="2" y="3" width="20" height="14" rx="2"/></svg></span>
+            <div class="setting-label">
+              <strong>چلتی ڈاؤن لوڈ پر نظر رکھیں</strong>
+              <span>دوسرے ٹیبز میں ڈاؤن لوڈ کی حالت کی پٹی دکھائیں</span>
+            </div>
+          </div>
+          <button id="run-watch-toggle" class="switch" role="switch" aria-checked="true"><span class="switch-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="11.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 20h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="14" y="10.5" width="4.5" height="3.5" rx="1" fill="currentColor"/></svg></span>
+            <div class="setting-label">
+              <strong>ٹرے میں رہیں</strong>
+              <span>بند یا چھوٹی کرنے پر ایپ گھڑی کے پاس کے نشان میں چلتی رہتی ہے؛ نشان نہ دکھے تو چھوٹے تیر میں دیکھیں</span>
+            </div>
+          </div>
+          <button id="tray-toggle" class="switch" role="switch" aria-checked="false"><span class="switch-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+            <div class="setting-label">
+              <strong>کلپ بورڈ میں کتاب کا لنک ہو تو بتائیں</strong>
+              <span>ڈاؤن لوڈ ٹیب میں ایک چھوٹا چپ آتا ہے؛ کلپ بورڈ صرف آپ کے کمپیوٹر پر پڑھا جاتا ہے، کہیں بھیجا نہیں جاتا</span>
+            </div>
+          </div>
+          <button id="clipboard-chip-toggle" class="switch" role="switch" aria-checked="false"><span class="switch-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8 2.525 7.66a.5.5 0 0 0 .95 0L15 8"/><circle cx="12" cy="12" r="10"/></svg></span>
+            <div class="setting-label">
+              <strong>Ctrl+V دبانے پر کتاب کا لنک خود ڈاؤن لوڈ کریں</strong>
+              <span>جب کسی خانے میں لکھ نہ رہے ہوں اور Ctrl+V دبائیں تو کلپ بورڈ میں کتاب کا لنک ملنے پر ڈاؤن لوڈ فوراً شروع ہو جاتا ہے؛ بند کریں تو کچھ نہیں ہوگا</span>
+            </div>
+          </div>
+          <button id="paste-start-toggle" class="switch" role="switch" aria-checked="true"><span class="switch-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="m16 12 2 2 4-4"/><path d="M22 6V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2h4.001A2 2 0 0022 17v-1.344"/></svg></span>
+            <div class="setting-label">
+              <strong>اکیلی ڈاؤن لوڈ ختم ہونے پر کتاب خود کھولیں</strong>
+              <span>صرف ڈاؤن لوڈ ٹیب کی اکیلی کتاب پر؛ قطار کی کتابیں خود نہیں کھلتیں</span>
+            </div>
+          </div>
+          <button id="auto-open-toggle" class="switch" role="switch" aria-checked="false"><span class="switch-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <div class="setting-label">
+              <strong>ڈاؤن لوڈ مکمل ہونے پر اطلاع</strong>
+              <span>ٹاسک بار کا آئیکن جھپکے گا اور ایپ میں پیغام آئے گا</span>
+            </div>
+          </div>
+          <button id="notify-finish-toggle" class="switch" role="switch" aria-checked="true"><span class="switch-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <div class="setting-label">
+              <strong>مکمل ہونے پر ہلکی آواز</strong>
+              <span>بند رکھی گئی ہے؛ چاہیں تو آن کریں</span>
+            </div>
+          </div>
+          <button id="sound-finish-toggle" class="switch" role="switch" aria-checked="true"><span class="switch-knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4H6.5C5.7 4 5 4.7 5 5.5V18.5C5 19.3 5.7 20 6.5 20H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13 8L17 12L13 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 12H9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <div class="setting-label">
+              <strong>ڈاؤن لوڈ چلتے ہوئے بند کرنے سے پہلے پوچھیں</strong>
+              <span>ڈاؤن لوڈ یا قطار جاری/رکی ہو تو ایپ بند کرنے سے پہلے پوچھا جائے گا</span>
+            </div>
+          </div>
+          <button id="confirm-close-toggle" class="switch" role="switch" aria-checked="true"><span class="switch-knob"></span></button>
+        </div>
+        </div>
+        <div class="settings-section" role="group" aria-labelledby="sec-space-adv">
+          <h2 id="sec-space-adv" class="settings-section-title">ایڈوانس: جگہ اور ہسٹری</h2>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8V18C4 18.8 4.7 19.5 5.5 19.5H12.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 8V6C4 5.2 4.7 4.5 5.5 4.5H10L12 7H18.5C19.3 7 20 7.7 20 8.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16.5" cy="15.5" r="4.3" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/><path d="M16.5 13.3V15.5L18 16.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="setting-label">
+              <strong>عارضی ڈیٹا فولڈر</strong>
+              <span id="temp-dir-value" class="setting-value"></span>
+            </div>
+          </div>
+          <div class="setting-actions">
+            <button id="open-temp-dir-btn" class="btn-secondary">کھولیں</button>
+            <button id="change-temp-dir-btn" class="btn-secondary">تبدیل کریں</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-main">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
+            <div class="setting-label">
+              <strong>عارضی فائلوں کا صفایا کریں</strong>
+              <span>عارضی فولڈر میں پڑی تمام تصاویر اور فولڈر ہمیشہ کے لیے حذف ہو جائیں گی</span>
+              <div class="temp-chips">
+                <span class="temp-chip"><span class="tc-full">عارضی فائلوں کا موجودہ حجم:</span><span class="tc-short">عارضی ڈیٹا:</span> <bdi id="temp-size-value" class="ltr-val"></bdi></span>
+                <span class="temp-chip"><span class="tc-full">فولڈر <bdi id="temp-drive-value" class="ltr-val">C</bdi> میں دستیاب جگہ:</span><span class="tc-short">دستیاب جگہ:</span> <bdi id="temp-free-value" class="ltr-val"></bdi></span>
+              </div>
+            </div>
+          </div>
+          <button id="clear-temp-btn" class="btn-secondary danger">صفایا کریں</button>
+        </div>
+        </div>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="ctx-menu" class="ctx-menu" role="menu" hidden>
+  <button type="button" class="ctx-item" data-act="undo" role="menuitem"><span class="ctx-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M9 7L5 11L9 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 11H14.5C17 11 19 13 19 15.5C19 18 17 20 14.5 20H11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="ctx-label">واپس کریں</span></button>
+  <div class="ctx-sep"></div>
+  <button type="button" class="ctx-item" data-act="cut" role="menuitem"><span class="ctx-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="17.5" r="2.7" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="17.5" r="2.7" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 15.3L17.5 4M15.8 15.3L6.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="ctx-label">کاٹیں</span></button>
+  <button type="button" class="ctx-item" data-act="copy" role="menuitem"><span class="ctx-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="8.5" y="8.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5V6.5C15.5 5.4 14.6 4.5 13.5 4.5H6.5C5.4 4.5 4.5 5.4 4.5 6.5V13.5C4.5 14.6 5.4 15.5 6.5 15.5H8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="ctx-label">کاپی کریں</span></button>
+  <button type="button" class="ctx-item" data-act="paste" role="menuitem"><span class="ctx-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="5.5" width="14" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 5.5V4.8C9 4.4 9.4 4 9.8 4H14.2C14.6 4 15 4.4 15 4.8V5.5" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 11H15.5M8.5 14.5H13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="ctx-label">پیسٹ کریں</span></button>
+  <div class="ctx-sep"></div>
+  <button type="button" class="ctx-item" data-act="selectall" role="menuitem"><span class="ctx-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="4.5" width="15" height="15" rx="2" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.2"/><path d="M8.5 12.2L11 14.7L15.7 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctx-label">سب منتخب کریں</span></button>
+</div>
+<div id="sr-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="toast" class="toast" hidden>
+  <span id="toast-icon" class="toast-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="var(--success)" stroke-width="1.8"/><path d="M8 12.5L10.8 15.3L16 9.5" stroke="var(--success)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span id="toast-text"></span>
+  <button id="toast-undo" class="toast-undo" type="button" hidden>واپس کریں</button>
+</div>
+<div id="update-overlay" class="overlay" hidden>
+  <div class="confirm-box update-box">
+    <div class="status-row">
+      <span class="status-icon spin"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--accent)" stroke-opacity="0.25" stroke-width="2.2"/><path d="M21 12A9 9 0 0 0 12 3" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <span id="update-overlay-msg" class="status-text">اپ ڈیٹ لگائی جا رہی ہے…</span>
+      <span id="update-overlay-percent" class="status-percent">6%</span>
+    </div>
+    <div class="progress-track"><div id="update-overlay-fill" class="progress-fill" style="width:6%"></div></div>
+  </div>
+</div>
+<div id="request-overlay" class="overlay" hidden>
+  <div class="confirm-box update-box form-box has-x">
+    <button type="button" class="dialog-x" data-close="request" aria-label="بند کریں" title="بند کریں"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p>اگلے درجے (زیادہ حد) کے لیے اپنی معلومات لکھیں۔ منتظم دیکھ کر فیصلہ کرے گا اور جواب اسی ایپ میں نظر آئے گا۔</p>
+    <label class="field-label" for="request-name">نام</label>
+    <input id="request-name" class="text-field" type="text" maxlength="60" autocomplete="off">
+    <label class="field-label" for="request-contact">رابطے کا ذریعہ (فون، واٹس ایپ، ای میل وغیرہ)</label>
+    <input id="request-contact" class="text-field ltr-field" type="text" maxlength="100" autocomplete="off">
+    <label class="field-label" for="request-note">پیغام (اختیاری)</label>
+    <textarea id="request-note" class="text-field" rows="3" maxlength="500"></textarea>
+    <div id="request-error" class="field-error"></div>
+    <div class="confirm-actions">
+      <button id="request-cancel" class="btn-secondary">منسوخ کریں</button>
+      <button id="request-send" class="btn-secondary">بھیجیں</button>
+    </div>
+  </div>
+</div>
+<div id="code-overlay" class="overlay" hidden>
+  <div class="confirm-box update-box form-box has-x">
+    <button type="button" class="dialog-x" data-close="code" aria-label="بند کریں" title="بند کریں"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p id="code-msg">منتظم کا دیا ہوا دعوتی کوڈ یہاں لکھیں۔</p>
+    <input id="code-input" class="text-field ltr-field" type="text" maxlength="40" placeholder="KTB-XXXX-XXXX" autocomplete="off">
+    <div id="code-error" class="field-error"></div>
+    <div class="confirm-actions">
+      <button id="code-cancel" class="btn-secondary">بعد میں</button>
+      <button id="code-send" class="btn-secondary">لاگو کریں</button>
+    </div>
+  </div>
+</div>
+<div id="help-overlay" class="overlay" hidden>
+  <div class="confirm-box help-box has-x" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <button type="button" class="dialog-x" data-close="help" aria-label="بند کریں" title="بند کریں"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="help-scroll">
+    <h2 id="help-title" class="guide-title">کی بورڈ شارٹ کٹس</h2>
+    <ul class="help-list">
+      <li><kbd>Ctrl</kbd>+<kbd>V</kbd><span>کتاب کا لنک چپکائیں اور ڈاؤن لوڈ شروع کریں (جب کسی خانے میں نہ لکھ رہے ہوں)</span></li>
+      <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd><span>لنک قطار میں شامل کریں</span></li>
+      <li><kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>5</kbd><span>ٹیبز (بائیں سے دائیں): ترتیبات، ہسٹری، تلاش، قطار، ڈاؤن لوڈ</span></li>
+      <li><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>-</kbd><span>تحریر کا سائز بڑا یا چھوٹا (عمومی، بڑا، زیادہ بڑا)؛ Ctrl دبا کر ماؤس کا پہیہ بھی یہی کرتا ہے؛ <kbd>Ctrl</kbd>+<kbd>0</kbd> واپس عمومی</span></li>
+      <li><kbd>/</kbd> <kbd>Ctrl</kbd>+<kbd>/</kbd><span>کتاب تلاش کرنے کا خانہ (Ctrl کے ساتھ کسی بھی خانے میں لکھتے ہوئے بھی)</span></li>
+      <li><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>F4</kbd><span>تلاش، ہسٹری اور ترتیبات کے ٹیب میں اسی ٹیب کا تلاش کا خانہ</span></li>
+      <li><kbd>Ctrl</kbd>+<kbd>E</kbd><span>ڈاؤن لوڈ اور قطار کے ٹیب میں لنک لکھنے کا خانہ</span></li>
+      <li><kbd>Esc</kbd><span>جس چیز پر نشان (فوکس) ہو اس سے ہٹا دیں؛ پھر لکھنا شروع کریں تو لکھائی خانے میں جاتی ہے</span></li>
+      <li><kbd>!</kbd> <kbd>?</kbd> <kbd>؟</kbd><span>یہ مدد</span></li>
+    </ul>
+    <p class="help-note">لنک، متن یا .txt فائل کھڑکی پر گھسیٹ کر چھوڑنے سے بھی لنک شامل ہو جاتے ہیں۔</p>
+    </div>
+    <div class="confirm-actions"><button id="help-close" class="btn-secondary">ٹھیک ہے</button></div>
+  </div>
+</div>
+<div id="guide-overlay" class="overlay" hidden>
+  <div class="confirm-box guide-box has-x" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <button type="button" class="dialog-x" data-close="guide" aria-label="بند کریں" title="بند کریں"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div id="guide-step-count" class="guide-step-count"></div>
+    <h2 id="guide-title" class="guide-title"></h2>
+    <p id="guide-text" class="guide-text"></p>
+    <div id="guide-dots" class="guide-dots" aria-hidden="true"></div>
+    <div class="confirm-actions">
+      <button id="guide-skip" class="btn-secondary">چھوڑیں</button>
+      <button id="guide-next" class="btn-secondary guide-next">اگلا</button>
+    </div>
+  </div>
+</div>
+<div id="confirm-overlay" class="overlay" hidden>
+  <div class="confirm-box has-x">
+    <button type="button" class="dialog-x" data-close="confirm" aria-label="بند کریں" title="بند کریں"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p id="confirm-text">کیا آپ واقعی یہ عمل کرنا چاہتے ہیں؟</p>
+    <p id="confirm-note" class="update-note-line" hidden></p>
+    <label id="confirm-dont-ask-row" class="confirm-dont-ask-row" hidden>
+      <input type="checkbox" id="confirm-dont-ask" />
+      دوبارہ نہ پوچھیں
+    </label>
+    <div class="confirm-actions">
+      <button id="confirm-cancel" class="btn-secondary">منسوخ کریں</button>
+      <button id="confirm-ok" class="btn-secondary danger"><span id="confirm-ok-label">ہاں، صاف کریں</span></button>
+    </div>
+  </div>
+</div>
+<div id="detail-log-dot" class="detail-log-dot" hidden><span class="detail-log-dot-mark"></span><span id="detail-log-dot-text">تفصیلی لاگ چل رہی ہے · نشان: Ctrl+Shift+M</span></div>
+  <div id="drop-hint" class="drop-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="drop-hint-text">آپ یہاں ماؤس چھوڑ سکتے ہیں</span></div>
+  <button id="scroll-top-btn" type="button" class="scroll-top-btn" aria-label="اوپر جائیں" title="اوپر جائیں" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 14.5L12 8.5L18 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="app.js?v=70c2f2417d"></script>
+</body>
+</html>
